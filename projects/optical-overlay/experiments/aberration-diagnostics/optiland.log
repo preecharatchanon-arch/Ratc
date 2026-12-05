@@ -1,0 +1,4 @@
+{'case': 'axial', 'rays': 13, 'optiland': '0.6.3', 'max_path_diff_mm': np.float64(1.3046701496932656e-09), 'max_direction_diff': np.float64(5.435352168348118e-10), 'max_footprint_diff_mm': np.float64(9.452077698313133e-08)}
+{'case': 'primary', 'rays': 13, 'optiland': '0.6.3', 'max_path_diff_mm': np.float64(2.1100845515320543e-09), 'max_direction_diff': np.float64(3.8243738731402743e-10), 'max_footprint_diff_mm': np.float64(6.975321653612809e-08)}
+{'case': 'wide', 'rays': 13, 'optiland': '0.6.3', 'max_path_diff_mm': np.float64(3.0584033083869144e-09), 'max_direction_diff': np.float64(3.323175623570762e-10), 'max_footprint_diff_mm': np.float64(6.955876763470314e-08)}
+{'case': 'far_blue', 'rays': 13, 'optiland': '0.6.3', 'max_path_diff_mm': np.float64(4.659090890868356e-09), 'max_direction_diff': np.float64(3.1484836959805307e-10), 'max_footprint_diff_mm': np.float64(1.192571001951137e-07)}

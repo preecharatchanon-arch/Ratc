@@ -1,0 +1,8 @@
+parameter,level
+radius,2
+common_power,0.005
+opposed_power,0.005
+freeform,0.1
+decenter,0.2
+axis,0.125
+wedge,6

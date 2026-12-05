@@ -1,0 +1,3 @@
+candidate,passed,total,worst_loss
+targeted,12,16,0.025037503548312356
+uniform_040,16,16,0.01686629056184258

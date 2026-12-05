@@ -1,0 +1,39 @@
+{
+  "python": "3.12.16",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "interface_rows": 20,
+  "interface_max_mtf_score_delta": 0.0,
+  "r82_interface": {
+    "conformal": {
+      "power_x_d": -2.00134063803129,
+      "min_mtf": 0.27786074114042636
+    },
+    "filled": {
+      "power_x_d": -2.1440995475988394,
+      "min_mtf": 0.060806477457503165
+    },
+    "air": {
+      "power_x_d": -2.000465479216459,
+      "min_mtf": 0.2681562160819265
+    },
+    "power_adjusted": {
+      "min_mtf": 0.275623214472357
+    }
+  },
+  "joint_rows_all_at_97": 128,
+  "joint_scenarios": {
+    "targeted": {
+      "passed": 12,
+      "tested": 16,
+      "worst_loss": 0.025037503548312356
+    },
+    "uniform_040": {
+      "passed": 16,
+      "tested": 16,
+      "worst_loss": 0.01686629056184258
+    }
+  }
+}

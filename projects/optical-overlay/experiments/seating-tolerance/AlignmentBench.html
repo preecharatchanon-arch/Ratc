@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alignment Bench · วัดการติดซ้ำ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2ef;color:#142c33;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px 18px 48px}
+h1{margin:0;font-size:clamp(1.9rem,5vw,3rem)} h2{margin:0 0 10px;font-size:1.25rem}
+p{margin:8px 0 15px}.sub{color:#405c65}.card{background:#fff;border:1px solid #cfdfda;border-radius:14px;padding:16px;margin:15px 0}
+button,input{font:inherit}button{background:#fff;border:1px solid #98b5ae;padding:6px 11px;border-radius:8px;color:#143933}
+button:enabled{cursor:pointer}button:disabled{opacity:.55}button:focus-visible,input:focus-visible{outline:2px solid #07695c;outline-offset:3px}
+.inputs,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:9px 0}
+input[type=number]{width:6em;padding:4px;border:1px solid #98b5ae;border-radius:6px}
+input[type=text]{width:13em;max-width:100%;padding:4px;border:1px solid #98b5ae;border-radius:6px}
+canvas{display:block;width:100%;height:auto;background:#203b44;cursor:crosshair;touch-action:manipulation}
+.status{padding:9px 12px;background:#e6f4ef;border-left:3px solid #087769;min-height:43px}
+.err{color:#9b271f}.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:600px}
+th,td{text-align:left;padding:7px;border-bottom:1px solid #dce7e3;font-variant-numeric:tabular-nums}
+li{margin:.25em 0} summary{cursor:pointer}
+</style>
+<main>
+<h1>วัดการใส่ซ้ำจากภาพ</h1>
+<p class="sub">ใช้กล้องมือถือ กระดาษแข็ง และไม้บรรทัด ทดสอบตัวล็อกบนโต๊ะโดยไม่ต้องพิมพ์ชิ้นงานหรือสั่งเลนส์</p>
+<section class="card">
+<h2>เตรียมจุดบนโต๊ะ</h2>
+<ol>
+<li>ทำสี่จุดคงที่เป็นมุมสี่เหลี่ยมบนแผ่นรอง วัดระยะจากศูนย์จุดซ้ายถึงขวาและจากบนถึงล่างด้วยไม้บรรทัด จุดตรวจที่ห้าคือกึ่งกลางขอบบน วัดตำแหน่งนี้แยกจากภาพ</li>
+<li>ใช้การ์ดชิ้นเล็กแทนเลนส์ ทำจุดที่เห็นชัดสี่จุดใกล้ขอบ เรียกว่า ซ้าย ขวา บน ล่าง จุดบนชิ้นกับจุดคงที่ควรอยู่ในระดับเดียวกันหรือใกล้กันมาก ใช้กล้องตั้งฉากกับโต๊ะ</li>
+<li>ถ่ายภาพแรกตอนใส่ชิ้นจำลอง จากนั้นถ่ายอีกอย่างน้อย 3 รูปโดยไม่แตะชิ้น เพื่อดูความคลาดของการวัดก่อนถอดใส่จริง 20 รอบ</li>
+</ol>
+<div class="inputs">
+<label>กว้าง <input id="w" type="number" value="80" min="1" step=".1"> มม.</label>
+<label>สูง <input id="h" type="number" value="60" min="1" step=".1"> มม.</label>
+<label>ชื่อรอบ <input id="label" type="text" maxlength="60" placeholder="เช่น ถอดกลับ 01"></label>
+</div>
+</section>
+<section class="card">
+<h2>เปิดภาพและจิ้มจุด</h2>
+<p class="sub">รูปเปิดจากเครื่องคุณ ข้อมูลอยู่ในหน้านี้จนกว่าจะปิดหรือโหลดหน้าใหม่ กดส่งออก CSV ก่อนปิด</p>
+<div class="actions">
+<input type="file" id="photo" accept="image/*" aria-label="เลือกรูปถ่าย">
+<button id="undo" disabled>ย้อนจุด</button>
+<button id="clear" disabled>ล้างจุดในรูปนี้</button>
+<button id="record" disabled>บันทึกรอบ</button>
+<button id="next" disabled>ใช้รูปเดิมอีกครั้ง</button>
+</div>
+<p class="status" id="status" role="status"></p>
+<canvas id="board" width="600" height="180" aria-label="ภาพสำหรับจิ้มตำแหน่งจุดอ้างอิง"></canvas>
+</section>
+<section class="card">
+<h2>ผลเทียบกับการใส่ครั้งแรก</h2>
+<p class="sub">มุมบวกคือหมุนทวนเข็มเมื่อมองจากกล้อง ค่า Fit residual สูงอาจมาจากจิ้มไม่ตรงหรือผิวต่างระดับ ค่า Check สูงคือจุดตรวจที่ไม่ได้ใช้คำนวณให้ค่าคลาดทางเรขาคณิต</p>
+<div class="table"><table>
+<thead><tr><th>รอบ</th><th>เลื่อน X (มม.)</th><th>เลื่อน Y (มม.)</th><th>หมุน (°)</th><th>Fit residual (มม.)</th><th>Check (มม.)</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="actions"><button id="export" disabled>ส่งออก CSV</button><button id="reset" disabled>เริ่มชุดใหม่</button></div>
+</section>
+<section class="card">
+<h2>เทียบตัวล็อกโดยไม่ต้องพิมพ์</h2>
+<p><strong>A</strong> วางการ์ดชิ้นเล็กในช่องหลวม พอให้หยิบออกได้ <strong>B</strong> ติดขอบกระดาษแข็งทำจุดหยุดสองด้าน โดยด้านหนึ่งมีจุดหยุดสองจุดห่างกัน ใช้คลิปหนีบกระดาษหนีบเบา ๆ ให้การ์ดชิดจุดหยุดด้านเดิมทุกครั้ง ใช้การ์ดขนาดเดียวกัน ดูการกระจายและค่าที่คลาดสุดใน 20 รอบของแต่ละแบบ</p>
+<p>ผลตอบเรื่องตำแหน่งและมุมบนโต๊ะ การ์ดไม่ได้บอกว่าชั้นใสล้างได้หรือแรงกดจะทำให้เลนส์จริงเสียรูป</p>
+</section>
+</main>
+<script id="engine">
+'use strict';
+const Registration = (() => {
+  const average = points => points.reduce((s,p)=>[s[0]+p[0]/points.length,s[1]+p[1]/points.length],[0,0]);
+  function solve(rows) {
+    const m=rows.map(r=>r.slice());
+    for(let j=0;j<m.length;j++){
+      let pivot=j;
+      for(let i=j+1;i<m.length;i++) if(Math.abs(m[i][j])>Math.abs(m[pivot][j])) pivot=i;
+      if(Math.abs(m[pivot][j])<1e-10) throw Error('จุดอ้างอิงซ้อนกันหรือเกือบอยู่ในเส้นเดียว');
+      [m[j],m[pivot]]=[m[pivot],m[j]];
+      const diagonal=m[j][j];
+      m[j]=m[j].map(x=>x/diagonal);
+      for(let i=0;i<m.length;i++){
+        if(i===j) continue;
+        const factor=m[i][j];
+        m[i]=m[i].map((x,k)=>x-factor*m[j][k]);
+      }
+    }
+    return m.map(r=>r.at(-1));
+  }
+  function calibrate(points,width,height) {
+    if(points.length!==4 || !(width>0&&height>0)) throw Error('ระบุขนาดกรอบและจุดมุมทั้งสี่');
+    const [cx,cy]=average(points);
+    const scale=Math.max(...points.map(([x,y])=>Math.hypot(x-cx,y-cy)));
+    if(scale<10) throw Error('จุดมุมอยู่ชิดกันมากไป');
+    const from=points.map(([x,y])=>[(x-cx)/scale,(y-cy)/scale]);
+    const turns=from.map(([x,y],i)=>{
+      const b=from[(i+1)%4],c=from[(i+2)%4];
+      return (b[0]-x)*(c[1]-b[1])-(b[1]-y)*(c[0]-b[0]);
+    });
+    if(!turns.every(t=>t>.015)) throw Error('ตรวจลำดับมุม บนซ้าย → บนขวา → ล่างขวา → ล่างซ้าย');
+    const targets=[[0,0],[1,0],[1,-1],[0,-1]],rows=[];
+    from.forEach(([x,y],i)=>{
+      const [u,v]=targets[i];
+      rows.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]);
+    });
+    const h=solve(rows);
+    return ([px,py])=>{
+      const x=(px-cx)/scale,y=(py-cy)/scale,d=h[6]*x+h[7]*y+1;
+      if(Math.abs(d)<.1) throw Error('จุดอยู่นอกช่วงที่ใช้ปรับมุมกล้อง');
+      return [width*(h[0]*x+h[1]*y+h[2])/d,height*(h[3]*x+h[4]*y+h[5])/d];
+    };
+  }
+  function frame(points,width,height){
+    if(points.length!==9) throw Error('จิ้มให้ครบทั้ง 9 จุด');
+    const apply=calibrate(points.slice(0,4),width,height);
+    const check=apply(points[4]),marks=points.slice(5).map(apply);
+    const [mx,my]=average(marks);
+    if(Math.min(...marks.map(([x,y])=>Math.hypot(x-mx,y-my)))<1)
+      throw Error('จุดบนชิ้นจำลองชิดกันมากเกินไป');
+    if(!(marks[0][0]<marks[1][0] && marks[2][1]>marks[3][1])) throw Error('ตรวจลำดับจุดบนชิ้นจำลอง');
+    return {marks,check:Math.hypot(check[0]-width/2,check[1])};
+  }
+  function compare(base,current){
+    const bc=average(base),cc=average(current);
+    const toLocal=(p,c)=>p.map(([x,y])=>[x-c[0],y-c[1]]);
+    const local=toLocal(base,bc),actual=toLocal(current,cc);
+    let a=0,b=0;
+    for(let i=0;i<local.length;i++){
+      const [x,y]=local[i],[u,v]=actual[i];
+      a+=x*u+y*v;b+=x*v-y*u;
+    }
+    if(Math.hypot(a,b)<1) throw Error('จุดบนชิ้นงานไม่พอสำหรับหามุม');
+    const rad=Math.atan2(b,a),cos=Math.cos(rad),sin=Math.sin(rad);
+    const error=Math.sqrt(local.reduce((s,[x,y],i)=>{
+      const [u,v]=actual[i];
+      return s+(cos*x-sin*y-u)**2+(sin*x+cos*y-v)**2;
+    },0)/local.length);
+    return {dx:cc[0]-bc[0],dy:cc[1]-bc[1],degrees:rad*180/Math.PI,error};
+  }
+  return {calibrate,frame,compare};
+})();
+if(typeof module!=='undefined')module.exports=Registration;
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),canvas=el('board'),ctx=canvas.getContext('2d');
+const names=['มุมกรอบบนซ้าย','มุมกรอบบนขวา','มุมกรอบล่างขวา','มุมกรอบล่างซ้าย','จุดตรวจกลางขอบบน','จุดซ้ายบนชิ้นจำลอง','จุดขวาบนชิ้นจำลอง','จุดบนของชิ้นจำลอง','จุดล่างของชิ้นจำลอง'];
+let image=null,points=[],base=null,rows=[],locked=false,loadId=0;
+function message(text,error=false){el('status').textContent=text;el('status').classList.toggle('err',error);}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(image)ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  const scale=Math.max(1,canvas.width/650);
+  ctx.font=`bold ${15*scale}px system-ui`;
+  points.forEach(([x,y],i)=>{
+    ctx.fillStyle=i<5?'#fadb76':'#53ecd5';ctx.strokeStyle='#142c33';ctx.lineWidth=2*scale;
+    ctx.beginPath();ctx.arc(x,y,5*scale,0,2*Math.PI);ctx.fill();ctx.stroke();
+    ctx.strokeText(String(i+1),x+7*scale,y-7*scale);ctx.fillText(String(i+1),x+7*scale,y-7*scale);
+  });
+}
+function sync(){
+  draw();
+  el('undo').disabled=!points.length||locked;
+  el('clear').disabled=!points.length||locked;
+  el('record').disabled=points.length!==9||locked;
+  el('next').disabled=!locked;
+  el('export').disabled=!rows.length;
+  el('reset').disabled=!rows.length;
+  el('w').disabled=el('h').disabled=!!base;
+  if(!image)message('เลือกรูปแรกเพื่อเริ่ม');
+  else if(locked)message('บันทึกแล้ว เปิดรูปรอบถัดไปหรือใช้รูปเดิมเพื่อทดสอบการจิ้มซ้ำ');
+  else if(points.length===9)message('ครบ 9 จุด กดบันทึกผลรอบนี้');
+  else message('จุด '+(points.length+1)+' จาก 9 · '+names[points.length]);
+}
+el('photo').addEventListener('change',()=>{
+  const f=el('photo').files[0];
+  if(!f)return;
+  const seq=++loadId,url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{
+    URL.revokeObjectURL(url);
+    if(seq!==loadId)return;
+    const s=Math.min(1,2000/Math.max(img.width,img.height));
+    canvas.width=Math.round(img.width*s);canvas.height=Math.round(img.height*s);
+    image=img;points=[];locked=false;sync();
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);if(seq===loadId)message('เปิดรูปไม่ได้ ลองรูป JPEG หรือ PNG',true);};
+  img.src=url;
+});
+canvas.addEventListener('click',e=>{
+  if(!image||locked||points.length===9)return;
+  const rect=canvas.getBoundingClientRect();
+  points.push([(e.clientX-rect.left)*canvas.width/rect.width,(e.clientY-rect.top)*canvas.height/rect.height]);
+  sync();
+});
+el('undo').onclick=()=>{points.pop();sync();};
+el('clear').onclick=()=>{points=[];sync();};
+el('next').onclick=()=>{points=[];locked=false;sync();};
+el('record').onclick=()=>{
+  if(locked||points.length!==9)return;
+  try{
+    const w=Number(el('w').value),h=Number(el('h').value),frame=Registration.frame(points,w,h);
+    const result=Registration.compare(base?.marks??frame.marks,frame.marks);
+    const warned=frame.check>.10;
+    const label=el('label').value.trim()||String(rows.length);
+    if(!base)base=frame;
+    rows.push({label,...result,check:frame.check});
+    const tr=document.createElement('tr');
+    for(const value of [label,result.dx.toFixed(3),result.dy.toFixed(3),result.degrees.toFixed(3),result.error.toFixed(3),frame.check.toFixed(3)]){
+      const cell=document.createElement('td');cell.textContent=value;tr.append(cell);
+    }
+    el('rows').append(tr);el('label').value='';locked=true;sync();
+    if(warned)message('บันทึกแล้ว แต่จุดตรวจคลาดเกิน 0.10 มม. ให้ตรวจการจิ้ม มุมกล้อง และตำแหน่งจุดก่อนใช้ผล',true);
+  }catch(e){message(e.message,true);}
+};
+el('export').onclick=()=>{
+  const clean=x=>{const s=String(x);return typeof x==='string'&&/^[=+\-@\t\r\n]/.test(s)?"'"+s:s;};
+  const data=[['run','dx_mm','dy_mm','rotation_deg','fit_rms_mm','independent_check_mm'],
+    ...rows.map(r=>[r.label,r.dx,r.dy,r.degrees,r.error,r.check])];
+  const csv=data.map(row=>row.map(x=>'"'+clean(x).replaceAll('"','""')+'"').join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=url;link.download='alignment-measurements.csv';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+el('reset').onclick=()=>{
+  if(rows.length&&!confirm('ลบข้อมูลชุดนี้จากหน้าเว็บหรือไม่? ควรส่งออก CSV ก่อน'))return;
+  base=null;rows=[];locked=false;points=[];el('rows').replaceChildren();sync();
+};
+sync();
+</script>
+</html>

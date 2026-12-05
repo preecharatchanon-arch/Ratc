@@ -1,0 +1,11 @@
+V5 reproduction: 768 rows, max numeric difference 0
+Controls: air error 2.1e-10 mm, ideal analytic 0.587587, grid 0.587211–0.587720, FFT vs direct 1.04e-17
+legacy rear z mm 2 back vertex powers D [-1.9999999999999991, -3.0]
+matched_rear rear z mm 3.0700000000000003 back vertex powers D [-1.9999999999999991, -3.0]
+distinct_meniscus rear z mm 3.0700000000000003 back vertex powers D [-2.000000000000001, -3.000000000000001]
+overlay rear z mm 3.0700000000000003 back vertex powers D [-2.000000000000001, -2.999999999999999]
+Grid stability gate met across the three comparators for the principal condition.
+250 mm, 10°: fixed MTF spread 0.2782, compensation [-0.07, -0.04, -0.01], reversal False
+250 mm, 24°: fixed MTF spread 0.2122, compensation [-0.07, -0.04, 0.03], reversal True
+600 mm, 10°: fixed MTF spread 0.0518, compensation [-0.03, -0.01, 0.0], reversal False
+600 mm, 24°: fixed MTF spread 0.4361, compensation [-0.03, 0.0, 0.06], reversal True

@@ -1,0 +1,27 @@
+Controls: air error 2.1e-10 mm, ideal analytic 0.587587, grid 0.587211–0.587720, FFT vs direct 1.04e-17
+400mm_17deg n=97: ideal [0.8288994 0.6196583]
+400mm_17deg n=129: ideal [0.82877872 0.61994224]
+far_0deg n=97: ideal [0.8288994 0.6196583]
+400mm_0deg n=97: ideal [0.8288994 0.6196583]
+far_17deg n=97: ideal [0.8288994 0.6196583]
+250mm_24deg n=97: ideal [0.8288994 0.6196583]
+600mm_24deg n=97: ideal [0.8288994 0.6196583]
+400mm_30deg n=97: ideal [0.8288994 0.6196583]
+400mm_17deg_small_pupil n=97: ideal [0.71635205 0.38405789]
+Max eikonal vs ray gradient error: 2.34e-09
+Grid max change in fixed: 0.000380884
+Grid max change in best: 0.000130777
+Grid max change in best_d: 0
+Grid max change in h_mean_d: 9.22109e-06
+Grid max change in h_meridional_difference_d: 3.09885e-06
+400mm_17deg: overlay focus -0.02; relative focus range [-0.04, +0.03] D
+far_0deg: overlay focus +0.00; relative focus range [-0.01, +0.00] D
+400mm_0deg: overlay focus -0.07; relative focus range [-0.06, -0.01] D
+far_17deg: overlay focus +0.04; relative focus range [-0.01, +0.06] D
+250mm_24deg: overlay focus -0.01; relative focus range [-0.07, +0.04] D
+600mm_24deg: overlay focus +0.05; relative focus range [-0.04, +0.08] D
+400mm_30deg: overlay focus +0.08; relative focus range [-0.07, +0.09] D
+400mm_17deg_small_pupil: overlay focus -0.02; relative focus range [-0.04, +0.03] D
+Common offset -0.02 D; offsets within .02 of individual optimum in all cells: []
+Worst case before/after constant correction: 0.52115, 0.57678
+Worst case before/after constant correction: 0.36113, 0.29263

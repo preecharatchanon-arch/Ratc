@@ -1,0 +1,3 @@
+Ablation ranking [('common_power', np.float64(0.02016417827144812)), ('opposed_power', np.float64(0.01176490688789078)), ('radius', np.float64(0.0034135717593912762)), ('decenter', np.float64(0.0007368443552294157)), ('axis', np.float64(0.00013815150846757662)), ('freeform', np.float64(2.6762082439235613e-05)), ('wedge', np.float64(2.307764065789808e-06))]
+{'candidate': 'targeted', 'passed': np.int64(12), 'total': 16, 'worst_loss': np.float64(0.025037503548312356)}
+{'candidate': 'uniform_040', 'passed': np.int64(16), 'total': 16, 'worst_loss': np.float64(0.01686629056184258)}

@@ -1,0 +1,21 @@
+original fitted step (um) [-1.78316862  1.57423693 -0.44697499 -0.43965105]
+original_0 score 0.29535 min film mm 1.05 eligible True
+original_0.25 score 0.32411 min film mm 1.05 eligible True
+original_0.5 score 0.3439 min film mm 1.05 eligible True
+original_0.75 score 0.35824 min film mm 1.05 eligible True
+original_1 score 0.36586 min film mm 1.05 eligible True
+low_dispersion fitted step (um) [-1.44458493  1.49032001 -0.51091273 -0.40439228]
+low_dispersion_0 score 0.27129 min film mm 1.05 eligible True
+low_dispersion_0.25 score 0.29462 min film mm 1.05 eligible True
+low_dispersion_0.5 score 0.31504 min film mm 1.05 eligible True
+low_dispersion_0.75 score 0.33044 min film mm 1.05 eligible True
+low_dispersion_1 score 0.33931 min film mm 1.05 eligible True
+SELECTED original_1 SHAPE-ONLY original_1
+baseline max grid convergence error 0.00016422151720160705
+selected max grid convergence error 0.00011779798734901092
+held baseline 12 min 0.10762725631093348 median 0.3670315241380302 worst paired delta 0.0
+held shape_only 12 min 0.20666396284886365 median 0.38677694800480245 worst paired delta -0.04557866440870362
+held carrier_only 12 min 0.09979655036724783 median 0.3409689210323451 worst paired delta -0.03768945401853435
+held selected 12 min 0.20666396284886365 median 0.38677694800480245 worst paired delta -0.04557866440870362
+held_misalignment baseline 12 min 0.10501031981192988 median 0.3587594027100708 worst paired delta 0.0
+held_misalignment selected 12 min 0.2071683253331555 median 0.380330002633942 worst paired delta -0.04773212006065197

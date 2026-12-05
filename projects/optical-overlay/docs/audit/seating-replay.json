@@ -1,0 +1,10 @@
+{
+  "python": "3.12.16",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "rows": 768,
+  "max_numeric_delta": 0.0,
+  "byte_identical": true
+}

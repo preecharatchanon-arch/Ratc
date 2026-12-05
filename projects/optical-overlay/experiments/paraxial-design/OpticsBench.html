@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Optics Bench · เลนส์แปะถอดได้</title>
+<style>
+:root{color-scheme:light;--bg:#f2f5f4;--panel:#fff;--ink:#142a31;--muted:#445961;--line:#d9e4e1;--teal:#066d65;--chart:#087c75;--blue:#285998}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:38px 24px 60px}header{padding:0 0 24px;border-bottom:1px solid var(--line);margin-bottom:22px}
+h1,h2,h3{line-height:1.24;letter-spacing:-.025em}h1{font-size:clamp(2rem,5vw,3.1rem);margin:6px 0 12px}h2{font-size:1.4rem;margin-top:0}h3{font-size:1.05rem}p{margin:8px 0 14px}.muted,small{color:var(--muted)}.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--teal);font-weight:750}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px;margin-bottom:16px;min-width:0}.grid{display:grid;grid-template-columns:minmax(250px,.8fr) minmax(0,1.65fr);gap:16px;align-items:start}
+.controls{display:grid;gap:12px}.controls label{display:grid;grid-template-columns:1fr auto;gap:2px 10px}.controls input,.controls select{grid-column:1/-1;min-width:0;width:100%;accent-color:var(--teal)}select,button{font:inherit;border:1px solid #acc7c1;border-radius:8px;background:white;color:var(--ink);padding:6px 10px}button{cursor:pointer}button:hover{background:#e6f5f1}a{color:#075e73}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.actions button{font-size:.87rem}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 16px}.metric{background:#eaf5f2;border-radius:10px;padding:11px;min-width:0}.metric output{display:block;font-weight:750;font-size:1.2rem;font-variant-numeric:tabular-nums}.metric span{font-size:.81rem}.tables{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td.num{white-space:nowrap;font-variant-numeric:tabular-nums}svg{width:100%;height:auto;display:block;background:#f6faf9;border-radius:10px}code{padding:2px 4px;background:#eaf5f2;border-radius:4px}.note{border-left:3px solid var(--teal);padding-left:12px}.bad{color:#9c2c22}ol{padding-left:1.35em}li{margin:.22em 0}
+@media(max-width:760px){main{padding:25px 13px}.grid{grid-template-columns:1fr}.panel{padding:15px}}
+@media(max-width:400px){.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">PARAXIAL OPTICAL BENCH</div><h1>เลนส์แปะถอดได้</h1><p>เครื่องจำลองเลนส์กำลัง +2.00 D บนแผ่นรองโค้ง แยกความคลาดของกำลังเลนส์ออกจากความคลาดของลำแสงหลังปรับโฟกัส</p><small>ผลทั้งหมดเป็นการจำลองบนโต๊ะทดลองในคอมพิวเตอร์ ยังไม่มีชิ้นงานจริงหรือผลการล้างจริง</small></header>
+<div class="grid">
+<section class="panel" aria-labelledby="controls-title">
+<h2 id="controls-title">ตั้งการทดลอง</h2>
+<div class="controls">
+<label>รูปทรงแผ่น<select id="mode"><option value="powered">แผ่นขึ้นรูปให้มีกำลัง</option><option value="asphere">แผ่นปรับผิวหน้าเพื่อลดความคลาด</option><option value="parallel">ผิวหน้ากับหลังโค้งเท่ากัน</option><option value="bare">แผ่นรองเปล่า</option><option value="reference">เลนส์อ้างอิง +2 D</option></select></label>
+<label>รัศมีความโค้งแผ่นรอง <output id="radius-out"></output><input type="range" id="radius" min="55" max="150" step="1" value="80"></label>
+<label>คงความโค้งส่วนแก้สายตา แนวนอน <output id="retX-out"></output><input type="range" id="retX" min="0" max="130" step="1" value="100"></label>
+<label>คงความโค้งส่วนแก้สายตา แนวตั้ง <output id="retY-out"></output><input type="range" id="retY" min="0" max="130" step="1" value="100"></label>
+<label>ความหนาชั้นคั่นที่กึ่งกลาง <output id="gap-out"></output><input type="range" id="gap" min="0" max="0.8" step=".01" value=".02"></label>
+<label>ตัวกลางในชั้นคั่น<select id="medium"><option value="1.46">ชั้นใส ดัชนี 1.46</option><option value="1">อากาศ ดัชนี 1.00</option></select></label>
+<label>เส้นผ่านศูนย์กลางบริเวณที่วัด <output id="diameter-out"></output><input type="range" id="diameter" min="4" max="30" step="1" value="24"></label>
+</div>
+<div class="actions"><button type="button" id="reset">คืนค่าเริ่มต้น</button><button type="button" id="csv">ดาวน์โหลด CSV</button></div>
+<small>การคงความโค้ง 90% คือสมมุติว่าหลังติดแล้ว ความโค้งส่วนที่สร้างกำลังเลนส์เหลือ 90% ของที่ออกแบบไว้ ใช้ทดสอบความไวของแบบจำลอง</small>
+</section>
+<section class="panel" aria-labelledby="results-title">
+<h2 id="results-title">ผลที่อ่านได้</h2>
+<div class="metrics" aria-live="polite">
+<div class="metric"><span>กำลังแนวนอน</span><output id="px"></output></div>
+<div class="metric"><span>กำลังแนวตั้ง</span><output id="py"></output></div>
+<div class="metric"><span>กำลังสองแนวต่างกัน</span><output id="delta"></output></div>
+</div>
+<p id="status"></p>
+<svg id="chart" viewBox="0 0 640 235" role="img" aria-label="กราฟลำแสงใกล้ระนาบโฟกัสที่ดีที่สุด แยกแนวนอนและแนวตั้ง"></svg>
+<p class="muted"><small>แกน X คือระยะจากระนาบโฟกัสที่ดีที่สุดร่วมกัน แกน Y คือระยะที่รังสีตกห่างจากแกนกลาง แผนภาพแสดงรังสีตัวแทนของแต่ละแนว ค่าด้านล่างใช้รังสีทั้งหมดในแบบจำลอง</small></p>
+<div class="tables"><table><tbody id="detail"></tbody></table></div>
+</section>
+</div>
+<section class="panel">
+<h2>ชุดทดสอบที่รันไว้</h2>
+<p>แต่ละแถววัดกำลังเลนส์ใกล้แกนและความคลาดของรังสีที่โฟกัสร่วม ปุ่มเปิดกรณีจะใส่ค่าเดิมของแถวนั้นให้ลองเปลี่ยนทีละตัวต่อได้</p>
+<div class="tables"><table><thead><tr><th>กรณี</th><th>แนวนอน</th><th>แนวตั้ง</th><th>คลาดที่โฟกัสร่วม</th><th>เปิด</th></tr></thead><tbody id="cases"></tbody></table></div>
+</section>
+<section class="panel">
+<h2>ที่มาของแบบจำลอง</h2>
+<p>กำหนดแผ่นรองผิวหน้าโค้ง 80 มม. หนา 2 มม. ดัชนี 1.586 และตั้งผิวหลังให้กำลังใกล้แกนของแผ่นรองเปล่าเป็นศูนย์ สมมุติแผ่นแก้สายตาหนากลาง 0.55 มม. ดัชนี 1.49 ผิวหลังแผ่นมีความโค้งเดียวกับผิวหน้าแผ่นรอง</p>
+<p>จากสมการเลนส์บาง <code>P ≈ (n − 1)(1/Rหน้า − 1/Rหลัง)</code> เมื่อใช้รัศมีเป็นเมตร ถ้าให้ผิวหลังมีรัศมี 80 มม. และต้องการ +2.00 D จะได้รัศมีด้านหน้าประมาณ 60.3 มม. โปรแกรมปรับรัศมีจากค่านี้ด้วยสูตรเลนส์หลายชั้นให้ได้ +2.00 D ในกรณีตั้งต้นจริงของแบบจำลอง</p>
+<p>แบบผิวปรับความคลาดเพิ่มพจน์ <code>A₄·y⁴</code> เข้ากับความสูงผิวหน้าทรงกลม เพื่อดัดขอบโดยคงความโค้ง ณ ใจกลาง โปรแกรมหา A₄ ที่ลดความคลาดบนผิวรอง 80 มม. และระยะวัดกว้าง 24 มม. จากนั้นใช้ค่านั้นเดิมกับผิว 65 มม. และกรณีติดแล้วรูปทรงคลาด</p>
+<p>โปรแกรมคิดกำลังใกล้แกนจากเมทริกซ์การส่งผ่านผิวและความหนา แล้วตามรังสีแยกแนวนอนและแนวตั้งด้วยกฎของ Snell ผ่านผิวโค้งทีละผิว ตัวเลขความคลาดคือ RMS ของตำแหน่งรังสีในภาพตัดสองแนว ณ ระนาบโฟกัสร่วม โดยให้ตัวอย่างรังสีน้ำหนักเท่ากัน</p>
+<p class="note">แบบจำลองใช้แสงสีเดียวในแนวตรงและผิวเรียบสม่ำเสมอ ไม่จำลองฟองอากาศเฉพาะจุด ฝุ่น รอยย่น แสงกระเจิง การสูญเสียแสง หรือการมองผ่านส่วนขอบของแว่น ค่า RMS ในหน่วยไมครอนจึงใช้เปรียบเทียบแบบจำลองด้วยกัน ไม่ใช่ค่าความคมชัดสายตา ช่วงวัด 24 มม. ใช้ทดสอบพื้นที่แผ่นกว้าง ไม่ใช่ขนาดรูม่านตา ลองสลับเป็น 4 มม. เพื่อดูผลเมื่อวัดใกล้แกน</p>
+</section>
+<section class="panel">
+<h2>ต้นแบบที่ควรสร้างบนโต๊ะ</h2>
+<p><strong>แผ่นแก้สายตาขึ้นรูปสำหรับผิวรองหนึ่งความโค้ง</strong> เริ่มด้วยผิวทรงกลมเป็นตัวควบคุม และใช้ผิวที่ปรับความคลาดเป็นแบบเปรียบเทียบ ส่วนกลางควรรักษารูปทรงได้ แล้วเปรียบเทียบสองแนวทางยึด คือยึดจากขอบ กับใช้ชั้นใสที่คุมความหนาได้ตลอดพื้นที่ วัดว่าการติดแต่ละแบบเปลี่ยนกำลังและความคมแค่ไหนก่อนเลือกวัสดุผลิตจริง แยกชิ้นอ้างอิงเป็นแผ่นรองเปล่าและเลนส์ +2 D แบบแข็ง</p>
+<ol>
+<li>ตั้งกล้อง เป้าลายเส้น และแหล่งแสงให้คงที่ ใช้สายวัดหรือรางปรับระยะ วัดทั้งในแนวนอนและแนวตั้ง</li>
+<li>บันทึกระยะที่ภาพคมที่สุด แล้วเทียบ contrast ของลายเส้นที่ระยะนั้น ถ้ามี lensmeter ให้บันทึกกำลังของชุดประกอบด้วย</li>
+<li>เก็บค่าครั้งแรก จากนั้นแยกเทียบการถอดติดซ้ำแบบไม่ล้างกับแบบล้างและรอให้แห้ง โดยใช้ตำแหน่งติดเดิมและถ่ายภาพฟองหรือรอยย่นไปด้วย</li>
+<li>ทำหลายครั้งบนแผ่นรองชนิดเดียวกัน แล้วบันทึกค่ากระจายระหว่างการติด ผลบนผิวรองชนิดอื่นเป็นการทดลองรอบถัดไป</li>
+</ol>
+<p>ต้นแบบนี้ตั้งใจทดสอบด้วยเครื่องมือบนโต๊ะก่อน จุดเริ่มต้นของการออกแบบคือความคมและความสม่ำเสมอของชิ้นงานหลังติดซ้ำ</p>
+<p><a href="https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses">OpenStax · สมการเลนส์</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13683382/">Martin-Monier et al. · การขึ้นรูปออปติกโค้งและการชดเชยการเสียรูป</a> · <a href="https://optx2020.com/faqs/">Hydrotac · ขั้นตอนติดและใช้ซ้ำสำหรับเทียบการใช้งาน</a></p>
+</section>
+</main>
+<script id="engine">
+'use strict';
+const Optics = (() => {
+  const FILM_N = 1.49;
+  const FILM_T = 0.55;
+  const CARRIER_N = 1.586;
+  const CARRIER_T = 2;
+  const TARGET = 2;
+  const DEFAULT = {mode:'powered',radius:80,retX:100,retY:100,gap:.02,medium:1.46,diameter:24};
+  const surface = (z, r, before, after, a4=0) => ({z,r,before,after,a4});
+  const rearRadius = r => r - CARRIER_T * (CARRIER_N - 1) / CARRIER_N;
+  function surfaces(p, retention, extraCurvature, a4=0) {
+    const back = surface(CARRIER_T,rearRadius(p.radius),CARRIER_N,1);
+    const carrier = [surface(0,p.radius,1,CARRIER_N),back];
+    if (p.mode === 'bare') return carrier;
+    if (p.mode === 'reference') return [
+      surface(0,1000*(FILM_N-1)/TARGET,1,FILM_N),
+      surface(CARRIER_T,Infinity,FILM_N,1)
+    ];
+    const curvature = 1/p.radius + (p.mode === 'parallel' ? 0 : extraCurvature*retention/100);
+    const first = surface(-p.gap-FILM_T,1/curvature,1,FILM_N,a4);
+    if (p.gap === 0) return [first,surface(0,p.radius,FILM_N,CARRIER_N),back];
+    return [first,surface(-p.gap,p.radius,FILM_N,p.medium),surface(0,p.radius,p.medium,CARRIER_N),back];
+  }
+  function power(stack) {
+    let y = 1, momentum = 0;
+    for (let i=0;i<stack.length;i++) {
+      const s=stack[i];
+      if (i) y += (s.z-stack[i-1].z)*momentum/s.before;
+      momentum -= (s.after-s.before)*y/s.r;
+    }
+    return -1000*momentum;
+  }
+  const extraCurvature = (() => {
+    let lo=0, hi=.02;
+    for(let i=0;i<55;i++) {
+      const mid=(lo+hi)/2;
+      if(power(surfaces(DEFAULT,100,mid)) < TARGET) lo=mid; else hi=mid;
+    }
+    return (lo+hi)/2;
+  })();
+  function sag(s,y) {
+    const sphere=Number.isFinite(s.r)?y*y/(s.r+Math.sqrt(s.r*s.r-y*y)):0;
+    return sphere+s.a4*y**4;
+  }
+  function slopeAt(s,y) {
+    const sphere=Number.isFinite(s.r)?y/Math.sqrt(s.r*s.r-y*y):0;
+    return sphere+4*s.a4*y**3;
+  }
+  function trace(stack,y) {
+    let z=stack[0].z-5, theta=0;
+    for(const s of stack) {
+      const slope=Math.tan(theta);
+      let hit=s.z;
+      for(let i=0;i<18;i++) {
+        const at=y+(hit-z)*slope;
+        const dz=sag(s,at);
+        const residual=hit-s.z-dz;
+        if(!Number.isFinite(residual)) return null;
+        if(Math.abs(residual)<1e-10) break;
+        const deriv=1-slope*slopeAt(s,at);
+        hit-=residual/deriv;
+      }
+      const at=y+(hit-z)*slope;
+      if(hit<z-1e-8 || Math.abs(hit-s.z-sag(s,at))>1e-7) return null;
+      const normal=-Math.atan(slopeAt(s,at));
+      const sin=(s.before/s.after)*Math.sin(theta-normal);
+      if(Math.abs(sin)>1) return null;
+      theta=normal+Math.asin(sin);
+      y=at;z=hit;
+    }
+    const b=Math.tan(theta);
+    return {b,a:y-b*z};
+  }
+  function evaluate(p, a4=p.mode==='asphere'?chosenA4:0) {
+    const stacks=[p.retX,p.retY].map(ret=>surfaces(p,ret,extraCurvature,a4));
+    const powers=stacks.map(power);
+    const edge=p.diameter/2;
+    const thickness=stacks.map(s=>p.mode==='bare'||p.mode==='reference' ? null :
+      (s[1].z-s[0].z)+sag(s[1],edge)-sag(s[0],edge));
+    const invalid=thickness.some(t=>t!==null&&(!Number.isFinite(t)||t<=0));
+    if(invalid) return {powers,thickness,invalid,traces:[],focus:null,rms:null};
+    const traces=stacks.map(stack=>Array.from({length:81},(_,i)=>trace(stack,edge*(i-40)/40)));
+    if(traces.flat().some(r=>!r)) return {powers,thickness,invalid:true,traces:[],focus:null,rms:null};
+    const all=traces.flat();
+    const sumBB=all.reduce((sum,r)=>sum+r.b*r.b,0);
+    const focus=-all.reduce((sum,r)=>sum+r.a*r.b,0)/sumBB;
+    const hasRealFocus=Number.isFinite(focus) && focus>stacks[0].at(-1).z && powers.every(x=>x>.03);
+    const rms=hasRealFocus ? 1000*Math.sqrt(all.reduce((sum,r)=>sum+(r.a+r.b*focus)**2,0)/all.length) : null;
+    return {powers,thickness,invalid:false,traces,focus:hasRealFocus?focus:null,rms,
+      radius:stacks.map(s=>s[0].r)};
+  }
+  // Fit only at the nominal 80 mm support, 24 mm diameter and 100% retention.
+  // Reuse this coefficient unchanged for every stress case.
+  const chosenA4 = (() => {
+    let lo=-2e-6, hi=2e-6;
+    for(let i=0;i<64;i++){
+      const x=(2*lo+hi)/3,y=(lo+2*hi)/3;
+      const ex=evaluate(DEFAULT,x).rms??Infinity,ey=evaluate(DEFAULT,y).rms??Infinity;
+      if(ex<ey) hi=y; else lo=x;
+    }
+    return (lo+hi)/2;
+  })();
+  const cases=[
+    ['เลนส์แข็ง +2 D · ตัวอ้างอิง',{mode:'reference'}],
+    ['แผ่นรองเปล่า',{mode:'bare'}],
+    ['แผ่นโค้งเท่ากันทั้งสองผิว',{mode:'parallel'}],
+    ['แผ่นผิวทรงกลม · สภาพตั้งต้น',{}],
+    ['แผ่นผิวปรับความคลาด · สภาพตั้งต้น',{mode:'asphere'}],
+    ['แผ่นผิวทรงกลม · วัดกว้าง 4 มม.',{diameter:4}],
+    ['แผ่นผิวปรับความคลาด · วัดกว้าง 4 มม.',{mode:'asphere',diameter:4}],
+    ['แผ่นผิวปรับความคลาด · ผิวรอง 65 มม.',{mode:'asphere',radius:65}],
+    ['แผ่นผิวปรับความคลาด · ความโค้งส่วนแก้ 100% / 90%',{mode:'asphere',retY:90}],
+    ['ชั้นคั่นอากาศ 0.20 มม. ทั้งพื้นที่',{gap:.2,medium:1}],
+    ['ผิวรองโค้งขึ้น · 65 มม. (สมมุติคงรูปส่วนแก้ได้)',{radius:65}],
+    ['ความโค้งส่วนแก้เหลือ 90% ทั้งสองแนว',{retX:90,retY:90}],
+    ['ความโค้งส่วนแก้เหลือ 100% / 90%',{retX:100,retY:90}]
+  ].map(([name,change])=>({name,params:{...DEFAULT,...change}}));
+  return {DEFAULT,evaluate,trace,power,chosenA4,stacks:p=>[p.retX,p.retY].map(ret=>surfaces(p,ret,extraCurvature,p.mode==='asphere'?chosenA4:0)),cases};
+})();
+if(typeof module!=='undefined') module.exports=Optics;
+</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const keys=Object.keys(Optics.DEFAULT);
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d):'—';
+const powerText=x=>Number.isFinite(x)?(x>0?'+':'')+x.toFixed(3)+' D':'—';
+const units={radius:' มม.',retX:'%',retY:'%',gap:' มม.',diameter:' มม.'};
+const availableRms=r=>!r.invalid&&r.rms!==null;
+function setParams(params){for(const key of keys)el(key).value=params[key];render();}
+function params(){return Object.fromEntries(keys.map(key=>[key,key==='mode'?el(key).value:Number(el(key).value)]));}
+function chart(r) {
+  if (!availableRms(r)) return '<text x="320" y="115" text-anchor="middle" font-size="16" fill="#445961">กรณีนี้ไม่มีโฟกัสรวมที่ใช้ทำกราฟได้</text>';
+  const left=76,right=622,top=24,bottom=178;
+  const span=Math.max(8,Math.min(100,r.focus*.045));
+  const x=z=>left+(z+span)/(2*span)*(right-left);
+  const selected=r.traces.map(list=>list.filter((_,i)=>i%10===0));
+  const maxY=Math.max(20,...selected.flat().map(t=>Math.max(Math.abs(t.a+t.b*(r.focus-span)),Math.abs(t.a+t.b*(r.focus+span)))*1000))*1.08;
+  const y=d=>(bottom+top)/2-d*(bottom-top)/(2*maxY);
+  let markup='';
+  for (const v of [-1,0,1]) {
+    markup+='<path d="M '+left+' '+y(v*maxY)+' H '+right+'" stroke="#ccded9"/>';
+    markup+='<text x="'+(left-8)+'" y="'+(y(v*maxY)+4)+'" text-anchor="end" font-size="12" fill="#445961">'+Math.round(v*maxY)+' µm</text>';
+    markup+='<text x="'+x(v*span)+'" y="198" text-anchor="middle" font-size="12" fill="#445961">'+Math.round(v*span)+' mm</text>';
+  }
+  markup+='<path d="M '+x(0)+' '+top+' V '+bottom+'" stroke="#526b72" stroke-dasharray="5 4"/>';
+  selected.forEach((list,i)=>{
+    const color=i?'#285998':'#087c75';
+    list.forEach(t=>{
+      const a=1000*(t.a+t.b*(r.focus-span)),b=1000*(t.a+t.b*(r.focus+span));
+      markup+='<path d="M '+left+' '+y(a)+' L '+right+' '+y(b)+'" stroke="'+color+'" stroke-opacity=".45" stroke-width="1.5"/>';
+    });
+  });
+  return markup+'<text x="88" y="221" fill="#087c75" font-size="13">แนวนอน</text><text x="165" y="221" fill="#285998" font-size="13">แนวตั้ง</text>';
+}
+function render(){
+  const p=params(),r=Optics.evaluate(p);
+  for(const key of Object.keys(units))el(key+'-out').textContent=fmt(p[key],key==='gap'?2:0)+units[key];
+  el('px').textContent=r.invalid?'—':powerText(r.powers[0]);
+  el('py').textContent=r.invalid?'—':powerText(r.powers[1]);
+  el('delta').textContent=r.invalid?'—':fmt(Math.abs(r.powers[0]-r.powers[1]),3)+' D';
+  el('status').className=r.invalid?'bad':'muted';
+  el('status').textContent=r.invalid?'รูปทรงหรือรังสีไม่ผ่านเงื่อนไขของแบบจำลอง ลองลดขนาดบริเวณที่วัดหรือปรับรูปทรง':r.focus===null?'กำลังเลนส์ต่ำเกินสำหรับรายงานโฟกัสรวมในกรณีนี้':'โฟกัสร่วมอยู่ที่ '+fmt(r.focus,1)+' มม. จากระนาบกลางผิวหน้าแผ่นรอง';
+  el('chart').innerHTML=chart(r);
+  const minimum=r.thickness.filter(t=>t!==null);
+  const rows=[
+    ['ค่าคลาดที่โฟกัสร่วม (RMS)',availableRms(r)?fmt(r.rms,1)+' µm':'—'],
+    ['รัศมีผิวหน้า แนวนอน / แนวตั้ง',r.invalid?'—':r.radius.map(v=>fmt(v,2)).join(' / ')+' มม.'],
+    ['ความหนาต่ำสุดของแผ่นในสองแนว',minimum.length&&!r.invalid?fmt(Math.min(.55,...minimum),3)+' มม.':'—'],
+    ['สัมประสิทธิ์ปรับผิวหน้า A₄',p.mode==='asphere'?Optics.chosenA4.toExponential(4)+' มม.⁻³':'—']
+  ];
+  el('detail').innerHTML=rows.map(([label,value])=>'<tr><th>'+label+'</th><td class="num">'+value+'</td></tr>').join('');
+}
+for(const key of keys)el(key).addEventListener('input',render);
+el('reset').addEventListener('click',()=>setParams(Optics.DEFAULT));
+el('cases').innerHTML=Optics.cases.map((c,i)=>{
+  const r=Optics.evaluate(c.params);
+  return '<tr><td>'+c.name+'</td><td class="num">'+powerText(r.powers[0])+'</td><td class="num">'+powerText(r.powers[1])+'</td><td class="num">'+(availableRms(r)?fmt(r.rms,1)+' µm':'—')+'</td><td><button type="button" data-case="'+i+'">เปิด</button></td></tr>';
+}).join('');
+for(const b of el('cases').querySelectorAll('button'))b.addEventListener('click',()=>setParams(Optics.cases[Number(b.dataset.case)].params));
+el('csv').addEventListener('click',()=>{
+  const rows=[['case','mode','carrier_radius_mm','retention_x_pct','retention_y_pct','gap_mm','gap_refractive_index','diameter_mm','front_radius_x_mm','front_radius_y_mm','front_a4_per_mm3','power_x_D','power_y_D','focus_mm','two_section_rms_um','invalid']];
+  for(const {name,params:p} of [...Optics.cases,{name:'Current setting',params:params()}]){
+    const r=Optics.evaluate(p);
+    rows.push([name,p.mode,p.radius,p.retX,p.retY,p.gap,p.medium,p.diameter,...(r.invalid?['','']:r.radius),p.mode==='asphere'?Optics.chosenA4:0,...(r.invalid?['','']:r.powers),r.focus??'',r.rms??'',r.invalid]);
+  }
+  const csv=rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');
+  const url=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='OpticsBench-simulation.csv';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script>
+</body>
+</html>
