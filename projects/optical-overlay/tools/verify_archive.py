@@ -5,6 +5,7 @@ import re
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE_EXTENSIONS = {".csv", ".log", ".npz"}
 
 def check_files():
     names = set()
@@ -29,20 +30,35 @@ def check_files():
 
 def check_archives():
     members = 0
+    evidence_members = 0
     packages = sorted((ROOT / "archives").glob("*.zip"))
     if len(packages) != 10:
         raise ValueError("Expected ten original experiment packages")
     for name in packages:
+        study = ROOT / "experiments" / name.stem
+        published_hashes = {
+            hashlib.sha256(path.read_bytes()).digest()
+            for path in study.rglob("*") if path.is_file() and path.suffix in EVIDENCE_EXTENSIONS
+        }
         with ZipFile(name) as archive:
             invalid = archive.testzip()
             if invalid is not None:
                 raise ValueError(f"{name.name} archive checksum mismatch: {invalid}")
-            members += sum(not entry.is_dir() for entry in archive.infolist())
+            for entry in archive.infolist():
+                if entry.is_dir():
+                    continue
+                members += 1
+                if Path(entry.filename).suffix in EVIDENCE_EXTENSIONS:
+                    if hashlib.sha256(archive.read(entry)).digest() not in published_hashes:
+                        raise ValueError(f"Archived evidence missing from {study.name}: {entry.filename}")
+                    evidence_members += 1
     if members != 175:
         raise ValueError(f"Expected 175 archive members, found {members}")
-    return members
+    return members, evidence_members
 
 
 if __name__ == "__main__":
     print(f"Verified {check_files()} manifest entries and local Markdown links")
-    print(f"Verified {check_archives()} archived files for ZIP integrity")
+    members, evidence_members = check_archives()
+    print(f"Verified {members} archived files for ZIP integrity")
+    print(f"Matched {evidence_members} archived data and log members to published study files")

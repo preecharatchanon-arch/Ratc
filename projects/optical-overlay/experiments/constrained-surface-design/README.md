@@ -14,6 +14,7 @@ The constrained design improved 13 of 16 cases, kept all 16 fully covered in the
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python robust.py
-OPENBLAS_NUM_THREADS=1 python optiland_check.py
 python plot.py
 ```
+
+To rerun the separate ray trace, follow the [Optiland setup](../../docs/AUDIT.md#optional-optiland-cross-check).

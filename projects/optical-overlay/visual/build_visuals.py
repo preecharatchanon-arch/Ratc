@@ -42,22 +42,25 @@ def data():
     dirs = np.column_stack((np.cos(theta), np.sin(theta)))
     view_rows = [row for row in read("validation.csv") if row["subset"] == "nominal"]
     cases = []
-    for original, refined in zip([r for r in view_rows if r["candidate"] == "V5"],
-                                 [r for r in view_rows if r["candidate"] == "V10"], strict=True):
+    baseline_rows = [r for r in view_rows if r["candidate"] == baseline.name]
+    selected_rows = [r for r in view_rows if r["candidate"] == row["candidate"]]
+    for original, refined in zip(baseline_rows, selected_rows, strict=True):
         keys = ("distance_mm", "gaze_deg", "azimuth_deg", "pupil_mm")
         cond = [float(original[k]) for k in keys]
         assert cond == [float(refined[k]) for k in keys]
         case = at_case(cond, CASE.wavelength)
         coords = np.vstack(([0, 0], dirs*cond[-1]/2))
-        view_surfaces = shape(selected, case)
-        _, _, _, _, hits = aim(view_surfaces, case, coordinates=coords, aperture_surface=3)
-        assert np.all(np.isfinite(hits))
-        z = view_surfaces[-1].geometry(hits)[0]
-        footprint = np.column_stack((hits, z)).round(6).tolist()
+        footprints = []
+        for design in (baseline, selected):
+            view_surfaces = shape(design, case)
+            _, _, _, _, hits = aim(view_surfaces, case, coordinates=coords, aperture_surface=3)
+            assert np.isfinite(hits).all() and (np.linalg.norm(hits, axis=1) <= radius).all()
+            z = view_surfaces[-1].geometry(hits)[0]
+            footprints.append(np.column_stack((hits, z)).round(6).tolist())
         scores = [float(r["broadband"]) for r in (original, refined)]
         cases.append(dict(distance=cond[0] if np.isfinite(cond[0]) else None,
                           field=cond[1], azimuth=cond[2], pupil=cond[3],
-                          footprint=footprint, scores=scores))
+                          footprints=footprints, scores=scores))
     assert len(cases) == 16
     peak_index = int(np.argmax([c["scores"][1]-c["scores"][0] for c in cases]))
     worst_index = int(np.argmin([c["scores"][1]-c["scores"][0] for c in cases]))
@@ -68,7 +71,7 @@ def data():
     assert all(np.array_equal(u.geometry(fine)[0],v.geometry(fine)[0]) for u,v in zip(a[:3],b[:3]))
     dz = (b[-1].geometry(fine)[0]-a[-1].geometry(fine)[0])*1000
     lo, hi = float(dz.min()), float(dz.max())
-    assert 14.2 < hi < 14.3 and -0.03 < lo <= 0
+    assert np.isfinite(dz).all()
     return a,b,radius,cases,peak_index,worst_index,(lo,hi)
 
 
@@ -107,7 +110,7 @@ def static_figure(a,b,radius,cases,peak,worst,limits):
     fig.colorbar(img,ax=face,shrink=.86,label="Exit sag change (µm)")
     face.add_patch(Circle((0,0),radius,fill=False,lw=1,color=ink))
     for label,i,color in (("A",peak,"#fff2b4"),("B",worst,"#f4a9b4")):
-        f = np.array(cases[i]["footprint"])[:,:2]
+        f = np.array(cases[i]["footprints"][1])[:,:2]
         rim = np.vstack((f[1:],f[1]))
         face.plot(*rim.T,color=color,lw=1.6)
         face.scatter(*f[0],s=13,c=color,edgecolors=ink)

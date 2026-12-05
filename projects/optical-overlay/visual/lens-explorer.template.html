@@ -16,10 +16,10 @@ button,select,input{font:inherit}button,select{padding:.45em .65em;background:wh
 button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #148f82;outline-offset:3px}
 .orbit,.detail{display:grid;gap:12px;grid-template-columns:1fr 1fr}.card{border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:15px;min-width:0}
 .canvas-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.small,figcaption{font-size:.86rem;color:var(--muted)}canvas{display:block;width:100%;aspect-ratio:1.63;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.small{font-size:.86rem;color:var(--muted)}canvas{display:block;width:100%;aspect-ratio:1.63;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
 #map{aspect-ratio:1.3;cursor:crosshair;touch-action:auto}.case-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
 dl{margin:0;border-top:2px solid var(--line);padding-top:7px}dt{font-size:.79rem;color:var(--muted)}dd{margin:0;font-size:clamp(1rem,3vw,1.55rem);font-variant-numeric:tabular-nums}
-#view{max-width:100%;margin-top:6px}.notes{display:grid;gap:.65rem}.notes p{color:var(--muted)}
+#view{max-width:100%}.case-controls{justify-content:flex-start;margin:12px 0 3px}.case-context{margin-bottom:10px}.notes{display:grid;gap:.65rem}.notes p{color:var(--muted)}
 @media(max-width:720px){.orbit,.detail{grid-template-columns:1fr}.card{padding:13px}.case-results{gap:6px}}
 </style>
 </head>
@@ -34,7 +34,13 @@ dl{margin:0;border-top:2px solid var(--line);padding-top:7px}dt{font-size:.79rem
 <div class="toolbar"><h2 id="orbit-label">Optical stack</h2>
 <label><input type="checkbox" id="stretch"> Expand axial scale ×5</label>
 <button type="button" id="reset">Reset orientation</button></div>
-<p class="small">Drag either model or use the arrow keys to rotate both. <span id="scale-label">Equal X, Y and Z scales.</span> Teal marks the corrective patch. The thin contact layer lies between the patch and carrier. The outlined pupil footprint follows the constrained design as it rotates.</p>
+<p class="small">Drag either model or use the arrow keys to rotate both. <span id="scale-label">Equal X, Y and Z scales.</span> Teal marks the corrective patch. The outlined region shows the selected pupil footprint on each exit surface.</p>
+<div class="toolbar case-controls">
+<label for="view" class="small">Held-out viewing condition</label>
+<select id="view" aria-describedby="condition"></select>
+<button id="best">Largest gain</button><button id="worst">Largest loss</button>
+</div>
+<p id="condition" class="small case-context" aria-live="polite"></p>
 <div class="orbit">
 <div class="card"><div class="canvas-title"><h3>Baseline</h3><span class="small">Nominal seating</span></div><canvas id="baseline" tabindex="0" aria-label="Rotatable 3D baseline optical stack"></canvas></div>
 <div class="card"><div class="canvas-title"><h3>Constrained design</h3><span class="small">Same central power</span></div><canvas id="selected" tabindex="0" aria-label="Rotatable 3D constrained optical stack"></canvas></div>
@@ -48,18 +54,15 @@ dl{margin:0;border-top:2px solid var(--line);padding-top:7px}dt{font-size:.79rem
 <p class="small" id="probe">Move over the map to sample axial sag difference.</p>
 </div>
 <div class="card">
-<h2>Where this view lands</h2>
-<label for="view" class="small">Held-out viewing condition</label><br>
-<select id="view"></select>
-<div class="toolbar" style="margin-top:10px"><button id="best">Largest gain</button><button id="worst">Largest loss</button></div>
+<h2>Contrast in the selected view</h2>
 <div class="case-results" aria-live="polite">
-<dl><dt>Baseline MTF</dt><dd id="score-a"></dd></dl>
-<dl><dt>Constrained MTF</dt><dd id="score-b"></dd></dl>
+<dl><dt>Baseline score</dt><dd id="score-a"></dd></dl>
+<dl><dt>Constrained score</dt><dd id="score-b"></dd></dl>
 <dl><dt>Paired change</dt><dd id="score-d"></dd></dl>
 </div>
 <div class="notes">
-<p>The outline traces the pupil rim at the exit surface for the selected view. The dot is its chief-ray intersection. Both use the constrained design at 587.56 nm.</p>
-<p>The numbers are the saved three-wavelength MTF scores for this case. Moving between cases reads existing results. The model data specify geometry and modeled contrast. The surface models show geometry. The simulations leave transmission and haze unmeasured.</p>
+<p>Each outline traces the pupil rim, and the dot marks the chief ray. The map shows the constrained footprint at 587.56 nm.</p>
+<p>Each score summarizes simulated contrast at 20 and 45 cycles per degree over three wavelengths. The viewer reads the saved scores for the selected case.</p>
 </div>
 </div>
 </section>
@@ -136,7 +139,7 @@ function renderStack(id,exit){
  }
  facets.sort((a,b)=>a.depth-b.depth);
  ctx.lineWidth=.4;facets.forEach(f=>polygon(ctx,f.quad,f.fill,f.edge));
- if(exit===4 && sp>.25)drawFootprint(ctx,cases[active].footprint.map(p=>project(...p)));
+ if(sp>.25)drawFootprint(ctx,cases[active].footprints[exit-3].map(p=>project(...p)));
  ctx.fillStyle="#526779";ctx.font="12px system-ui";
  ctx.fillText("38 mm model diameter",10,h-10);
 }
@@ -151,7 +154,7 @@ function renderMap(){
   polygon(ctx,q.map(i=>project(points[i])),c,c);
  }
  ctx.beginPath();ctx.arc(cx,cy,radius*s,0,2*Math.PI);ctx.strokeStyle="#25465b";ctx.lineWidth=1;ctx.stroke();
- drawFootprint(ctx,cases[active].footprint.map(project));
+ drawFootprint(ctx,cases[active].footprints[1].map(project));
  const bar=cx+width/2+14;
  for(let i=0;i<72;i++){ctx.fillStyle=rgba(color(1-i/71));ctx.fillRect(bar,cy-width/2+i*width/72,8,width/72+1)}
  ctx.fillStyle="#43566a";ctx.font="11px system-ui";
@@ -170,13 +173,15 @@ function draw(){
  });
 }
 function choose(i){
- active=i;el("view").value=i;const {scores:[a,b]}=cases[i],d=b-a;
+ active=i;el("view").value=i;
+ const {distance,field,azimuth,pupil,scores:[a,b]}=cases[i],d=b-a;
+ el("condition").textContent=`${distance===null?"Optical infinity":distance+" mm from the pivot"} · ${field}° gaze · ${azimuth}° azimuth · ${pupil} mm pupil`;
  el("score-a").textContent=a.toFixed(3);el("score-b").textContent=b.toFixed(3);
  el("score-d").textContent=(d>=0?"+":"−")+Math.abs(d).toFixed(3);draw();
 }
-cases.forEach(({distance,field,azimuth,pupil},i)=>{
+cases.forEach(({distance,field},i)=>{
  const option=document.createElement("option");option.value=i;
- option.textContent=`${i+1} · ${distance===null?"Infinity":distance+" mm"} · ${field}° gaze · ${azimuth}° azimuth · ${pupil} mm pupil`;
+ option.textContent=`${i+1} · ${distance===null?"Infinity":distance+" mm"} · ${field}° gaze`;
  el("view").append(option);
 });
 el("view").addEventListener("change",()=>choose(Number(el("view").value)));

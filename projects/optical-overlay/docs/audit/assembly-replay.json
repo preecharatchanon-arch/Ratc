@@ -24,6 +24,7 @@
     }
   },
   "joint_rows_all_at_97": 128,
+  "matched_archived_joint_rows_at_97": 12,
   "joint_scenarios": {
     "targeted": {
       "passed": 12,

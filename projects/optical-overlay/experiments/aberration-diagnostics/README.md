@@ -10,6 +10,7 @@ Optiland 0.6.3 checked ray intersections, directions and optical paths using the
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python diagnostic.py
-OPENBLAS_NUM_THREADS=1 python optiland_check.py
 python plot.py
 ```
+
+To rerun the separate ray trace, follow the [Optiland setup](../../docs/AUDIT.md#optional-optiland-cross-check).

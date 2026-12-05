@@ -8,7 +8,8 @@ The selected surface-only candidate raised the 12-case held-out minimum from **0
 
 ```bash
 OPENBLAS_NUM_THREADS=1 python redesign.py
-OPENBLAS_NUM_THREADS=1 python optiland_check.py
 python plot.py
 python summarize.py
 ```
+
+To rerun the separate ray trace, follow the [Optiland setup](../../docs/AUDIT.md#optional-optiland-cross-check).

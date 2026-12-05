@@ -1,6 +1,6 @@
 # Study map
 
-The project started by asking where a removable patch could sit on a curved spectacle carrier and still deliver the intended power. The simulations then exposed three different failure modes: oblique rays missing the patch, contrast falling in particular gaze directions, and power changing when the carrier and patch no longer fit. Each change to the model addresses one of those problems.
+The project started by asking where a removable patch could sit on a curved spectacle carrier and still deliver the intended power. The simulations then exposed three failure modes. Oblique rays can miss the patch, contrast can fall in particular gaze directions, and a mismatch in carrier curvature can change optical power.
 
 ## Establish the optical geometry
 

@@ -6,11 +6,11 @@ This is a computational design study. The archive contains model inputs, code, o
 
 | Check | Scope | Result |
 |---|---|---|
-| Original archive consistency | Every member of the ten original experiment ZIP files | All 175 members passed ZIP integrity checks. These packages preserve the sources and figures before the public documentation and naming changes. |
+| Original archive consistency | Every member of the ten original experiment ZIP files | All 175 members passed ZIP integrity checks. All 72 archived CSV, NPZ and log members also matched a published study file byte for byte, including files renamed for the public release. |
 | Seating screen replay | 768 signed perturbation cases | The regenerated CSV matched the archived CSV byte for byte. |
-| Held-out surface-design replay | Baseline, initial design and constrained design on the same 16 recorded viewing conditions at 97 grid points per pupil axis | All 48 three-line MTF scores matched the frozen CSV at the stored numerical precision in this environment. The constrained design improved 13/16 cases against the baseline. Its worst paired change was −0.01194. All 16 cases had full modeled aperture coverage. |
+| Held-out surface-design replay | Baseline, initial design and constrained design on the same 16 recorded viewing conditions at 97 grid points per pupil axis | All 48 three-line MTF scores matched the frozen CSV at the stored numerical precision in this environment. The constrained design improved 13/16 cases against the baseline. Its worst paired change was −0.01194. All 16 cases had full modeled aperture coverage. The replay loads the selected coefficients and curvatures directly from the released design table. |
 | R82 interface replay | Three gap models and the power-adjusted case, each scored in the same five conditions | All 20 contrast scores matched the archived numbers in this environment. The reported −0.144 D is a computed back-vertex power shift in the X meridian relative to the R80 nominal design. |
-| Combined assembly perturbation replay | All 32 signed scenarios × four test conditions at 97 grid points per axis | Reducing all input amplitudes to 40% gave 16/16 passes at the 0.020 score-loss rule (worst loss 0.01687). Targeting only two power modes gave 12/16 (worst loss 0.02504). The archived table refined a subset of scenarios after a 65-point sweep. This audit uses the finer grid throughout. |
+| Combined assembly perturbation replay | All 32 signed scenarios × four test conditions at 97 grid points per axis | Reducing all input amplitudes to 40% gave 16/16 passes at the 0.020 score-loss rule (worst loss 0.01687). Targeting only two power modes gave 12/16 (worst loss 0.02504). The archived table refined a subset of scenarios after a 65-point sweep. This audit uses the finer grid throughout and compares the 12 rows already archived at that resolution. |
 
 The run summaries are available for [seating baseline](audit/seating-replay.json), [constrained surface design](audit/held-out-replay.json), and [assembly tolerance study](audit/assembly-replay.json). The retained scripts read the historical results without changing them. The replays use the archived algorithms and parameters inside the pinned Python environment. They test computational repeatability. The diffraction calculation and the physical assembly remain outside this replay’s independent validation.
 
@@ -42,7 +42,19 @@ python tools/verify_archive.py
 OPENBLAS_NUM_THREADS=1 python tools/replay.py seating
 OPENBLAS_NUM_THREADS=1 python tools/replay.py held-out
 OPENBLAS_NUM_THREADS=1 python tools/replay.py assembly
-python figures/build_overview.py
 ```
+
+See the [figure guide](FIGURES.md) for commands to regenerate the overview, geometry figure and explorer.
+
+## Optional Optiland cross-check
+
+Three studies include a separate ray cross-check. Install Optiland 0.6.3 into the same Python environment to rerun it. The scripts write a new cross-check CSV in their study directory. Use a disposable copy to preserve the archived checksums.
+
+```bash
+python -m pip install -r requirements.txt optiland==0.6.3
+(cd experiments/constrained-surface-design && OPENBLAS_NUM_THREADS=1 python optiland_check.py)
+```
+
+The same command applies in the aberration and initial surface-design study directories. [Aberration diagnostics](../experiments/aberration-diagnostics/README.md) · [Initial surface design](../experiments/surface-and-material-screen/README.md) · [Constrained surface design](../experiments/constrained-surface-design/README.md)
 
 The bench plan describes how to choose a same-prescription reference and measure focus, power and contrast before and after reseating and washing. [Bench measurement plan](MEASUREMENT.md) [OpticStudio diffraction-method notes](https://optics.ansys.com/hc/en-us/articles/42661795535251-What-is-the-difference-between-the-FFT-and-Huygens-PSF)

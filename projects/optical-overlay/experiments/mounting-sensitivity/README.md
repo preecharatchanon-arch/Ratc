@@ -1,10 +1,10 @@
-# Optics Bench mounting sensitivity study — mounting sensitivity and bench alignment gauge
+# Mounting sensitivity and dry registration
 
 This package includes a numerical design screen and a printable **dry registration gauge**, with no physical test measurements. The dummy is an opaque printer part for positioning tests only. This is not a wearable device or a prescription tool.
 
 ## Numerical screen
 
-Run `python tolerance.py` with NumPy and SciPy in the same folder. The baseline coefficients are loaded from the included rotating-pupil study CSV. The screen uses the rear-mounted 38 mm spherical or toric overlay from rotating-pupil study, and evaluates a small freeform extension with two fourth-order nonradial terms. Both preserve nominal near-axis power. Eleven cases were used to fit the extension. The remaining field and stress cases are deterministic, simulated checks, not physical manufacturing distributions.
+Run `python tolerance.py` with NumPy and SciPy in the same folder. The baseline coefficients are loaded from the included rotating-pupil study CSV. The screen uses the rear-mounted 38 mm spherical or toric overlay from the rotating-pupil study, and evaluates a small freeform extension with two fourth-order nonradial terms. Both preserve nominal near-axis power. Eleven cases were used to fit the extension. The remaining field and stress cases are deterministic, simulated checks, not physical manufacturing distributions.
 
 `mounting_tolerances.csv` gives 144 cases. The reference is a simulated meniscus. Wavefront difference is evaluated at the corresponding coordinates of the rotating pupil. The output MTF is the worst of four directions at one third of the diffraction cutoff, after removing piston and tilt, against a phase-conjugate relay of the reference. Refocused MTF also removes an isotropic quadratic term. This is a **phase-only** MTF; transmission, scatter, surface roughness, ghosting, film mechanics, frame tilt and visual performance are outside its scope. A common gap increase and a smooth linear wedge are not models of bubbles. One-axis retention models an imposed change in corrective curvature, not a measured material strain. XY shift is of the corrective profile. Aperture coverage uses the corrective entrance. Prism estimates are differences relative to the simulated reference, not absolute or binocular measurements.
 

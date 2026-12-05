@@ -1,4 +1,4 @@
-# Optics Bench rotating-pupil study — rotating-pupil simulation
+# Rotating-pupil simulation
 
 Numerical comparison of detachable optical overlays on a curved spectacle carrier.
 No physical samples, human testing, or measured custom-lens equivalence.

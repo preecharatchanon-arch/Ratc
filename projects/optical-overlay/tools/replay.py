@@ -8,6 +8,7 @@ import csv
 from dataclasses import replace
 import importlib.metadata
 import json
+import math
 from pathlib import Path
 import platform
 import shutil
@@ -32,10 +33,11 @@ def check_rows(computed, recorded, score_column="broadband", tolerance=5e-8):
         assert all(float(a[k]) == float(b[k]) for k in view_fields), (a, b)
         assert abs(float(a["coverage"]) - float(b["coverage"])) < tolerance
         av, bv = a.get(score_column), b.get(score_column)
-        assert bool(av is not None) == bool(bv), (a, b)
-        if av is not None:
+        if av in (None, "") or bv in (None, ""):
+            assert av in (None, "") and bv in (None, ""), (a, b)
+        else:
             delta = abs(float(av) - float(bv))
-            assert delta < tolerance, (delta, a, b)
+            assert math.isfinite(delta) and delta < tolerance, (delta, a, b)
             errors.append(delta)
     return max(errors, default=0.0)
 
@@ -66,16 +68,16 @@ def v5(folder):
 def v10(folder):
     import numpy as np
     from redesign import NEUTRAL, evaluate
-    from robust import HELD, read_designs
+    from robust import DEV, HELD, read_designs
 
     a, b = read_designs()
     spec = table(folder, "selected_surface.csv")[0]
     coeff = np.array([float(spec[key]) / 1000
                       for key in ("a4_um", "a6_um", "aniso_um", "cross_um")])
-    c = replace(a, name="V10", coeff=coeff)
+    curvatures = tuple(float(spec[k]) for k in ("extra_x_mm_inverse", "extra_y_mm_inverse"))
+    c = replace(a, name=spec["candidate"], coeff=coeff, curvatures=curvatures)
     rows = table(folder, "validation.csv")
     assert len(set(HELD)) == 16
-    from robust import DEV
     assert set(HELD).isdisjoint(DEV)
     scores = {}
     errors = []
@@ -122,16 +124,26 @@ def v11(folder):
              for r in table(folder, "revised_joint_settings.csv")]
     assert len(cases) == 32 and len(FRESH) == 4
     raw = run_tasks([("nominal", {}, 97, FRESH)] + [(name, settings, 97, FRESH) for name, settings in cases])
-    loss = {name: float(maximum(compare(rows, raw[0]))) for (name, _), rows in zip(cases, raw[1:])}
+    loss = {name: float(maximum(compare(rows, raw[0])))
+            for (name, _), rows in zip(cases, raw[1:], strict=True)}
+    frozen_fine = [r for r in table(folder, "revised_joint.csv") if r["n"] == "97"]
+    fine_modes = {r["mode"] for r in frozen_fine}
+    assert fine_modes and fine_modes.issubset(loss)
+    for (name, _), rows in zip(cases, raw[1:], strict=True):
+        if name in fine_modes:
+            check_rows(rows, [r for r in frozen_fine if r["mode"] == name])
     assert len(loss) == 32
     outcomes = {}
-    for group in ("targeted", "uniform_040"):
+    for row in table(folder, "revised_joint_decision.csv"):
+        group = row["candidate"]
         values = [v for k, v in loss.items() if k.startswith(group + "/")]
-        assert len(values) == 16
-        outcomes[group] = {"passed": sum(v <= .02 for v in values), "tested": len(values),
-                           "worst_loss": max(values)}
+        passed = sum(v <= .02 for v in values)
+        assert len(values) == int(row["total"]) and passed == int(row["passed"]), group
+        outcomes[group] = {"passed": passed, "tested": len(values), "worst_loss": max(values)}
+    assert set(outcomes) == {"targeted", "uniform_040"}
     return {"interface_rows": 20, "interface_max_mtf_score_delta": max(controls),
             "r82_interface": scores, "joint_rows_all_at_97": len(cases) * len(FRESH),
+            "matched_archived_joint_rows_at_97": len(frozen_fine),
             "joint_scenarios": outcomes}
 
 
