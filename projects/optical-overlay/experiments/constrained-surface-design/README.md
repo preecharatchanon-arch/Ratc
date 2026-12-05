@@ -1,42 +1,19 @@
-# Constrained surface design | แก้ความคมตกบางทิศของเลนส์แปะ
+# Direction-constrained surface design
 
-initial surface design ใช้ผิวใหม่เพิ่มความคมในกรณีแย่ที่สุด แต่คะแนนลดลง .046 เมื่อมองไประยะ 600 มม. ที่มุม 30° และ azimuth 20° ใน constrained surface design ผมนำกรณีนั้นกลับมาเป็นข้อมูลสำหรับออกแบบ เพิ่มทิศอื่นที่มีมุมกว้าง และกันชุดใหม่ 16 กรณีเพื่อเช็กว่าผิวที่เลือกใช้ได้ข้ามมุมจริงเพียงใด
+The initial redesign improved several wide-angle cases but made one direction substantially worse. This experiment added a lower bound on the score in each development direction before evaluating the resulting surfaces on 16 numerical viewing cases excluded from the fit. The earlier failure condition was moved into development.
 
-## แบบจำลองและแผนก่อนรัน
+| Metric on the 16 evaluation cases | Baseline | Constrained design |
+|---|---:|---:|
+| Minimum three-wavelength MTF score | 0.1084 | 0.2301 |
+| Median score | 0.3622 | 0.3963 |
+| Largest paired score loss from baseline | — | 0.01194 |
 
-- ใช้แผ่นด้านใน 38 มม. วัสดุและฐานเดิม กำลังที่ระนาบหลังในสองแนวหลัก −2/−3 D ณ 587.56 นาโนเมตร
-- ปรับสัมประสิทธิ์รูปผิวสี่ตัวเดียวกับ initial surface design ภายในขอบเขตที่ประกาศไว้ เริ่มจากคำนวณว่าการขยับแต่ละสัมประสิทธิ์เปลี่ยนหน้าคลื่นและตำแหน่งภาพตามสีอย่างไร แล้วใช้ความไวนี้หาแบบเบื้องต้น
-- จัดอันดับแบบด้วยการยิงรังสีผ่านผิวเต็มอีกครั้ง เป้าคือยกคะแนนกรณีแย่ที่สุดและคะแนนเฉลี่ยในชุดออกแบบ 16 กรณี พร้อมขีดการตกของคะแนนรายกรณีเทียบ seating baseline
-- คะแนน MTF คือค่าเฉลี่ยคอนทราสต์ที่ 20 และ 45 cycles/degree ที่รูม่านตา ใช้ทิศแย่ที่สุดจากสี่ทิศที่แต่ละความถี่ รวมสามสีก่อนหาขนาด MTF จึงรวมผลการเหลื่อมภาพสี ข้อกำหนดเชิงตัวเลขดูใน Protocol.md
+The constrained design improved 13 of 16 cases, kept all 16 fully covered in the nominal seating model, and passed the loss limit of 0.020. Across four viewing cases and two opposite seating perturbations, it also scored higher than the baseline in each of the eight comparisons. Those perturbations are prescribed stress cases. The Optiland check reproduced selected ray paths under the same design geometry. [Reproducibility audit](../../docs/AUDIT.md)
 
-## รันจาก ZIP
-
-Python 3.12 พร้อม NumPy, SciPy และ Matplotlib สำหรับการตรวจข้าม engine ให้ใช้ Optiland 0.6.3
+[Protocol](Protocol.md) · [Figure](held-out-contrast.png) · [Selected surface](selected_surface.csv) · [Per-case results](validation.csv) · [Decision table](decision.csv) · [Optiland results](optiland_crosscheck.csv)
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python robust.py > audit.log
-OPENBLAS_NUM_THREADS=1 python optiland_check.py > optiland.log
+OPENBLAS_NUM_THREADS=1 python robust.py
+OPENBLAS_NUM_THREADS=1 python optiland_check.py
 python plot.py
 ```
-
-development.csv มีค่าคำนวณเร็วกับค่าจาก ray tracing จริง selected_surface.csv มีสัมประสิทธิ์ผิวที่เลือก validation.csv มีผลรายกรณี decision.csv สรุปขนาดผล ส่วน optiland_crosscheck.csv ตรวจตำแหน่งและทิศของรังสีกับระยะทางเชิงแสงด้วยอีก engine
-
-## คำตัดสินจากชุดใหม่ 16 กรณี
-
-| ตัวชี้วัดเมื่อติดตรง | seating baseline | initial surface design | constrained surface design |
-|---|---:|---:|---:|
-| MTF ต่ำสุด | .1084 | .1811 | .2301 |
-| MTF มัธยฐาน | .3622 | .3442 | .3963 |
-| การตกคะแนนรายกรณีสูงสุดเทียบ seating baseline | — | .1274 | .0119 |
-| กรณีที่คะแนนเพิ่มจาก seating baseline | — | 12/16 | 13/16 |
-
-constrained surface design ผ่านทั้งสามเกณฑ์ที่ประกาศไว้ ค่าต่ำสุดเพิ่ม .1217 ค่ามัธยฐานเพิ่ม .0340 และคะแนนรายกรณีตกสูงสุด .0119 เทียบกับขีด .0200 รูม่านตาครอบคลุมเต็มทั้ง 16 กรณี ค่าต่ำสุดกับค่ามัธยฐานเป็นค่าของแต่ละแบบบนชุดเดียวกัน การตกคะแนนใช้เทียบทีละเงื่อนไข กรณีที่ตกที่สุดของ constrained surface design คือ 425 มม., 15°, azimuth 58° จาก .490 เหลือ .478
-
-- ทิศที่ initial surface design พลาดแล้วนำกลับมาใช้ตอนออกแบบ ได้ seating baseline .366, initial surface design .321 และ constrained surface design .399 ที่ 97 จุดต่อแกน ให้ถือเป็นผลตรวจการแก้กรณีเดิม
-- เมื่อลองใส่คลาด .10 มม. ในแต่ละแกนและหมุน .25° พร้อมกลับเครื่องหมายทั้งหมดสำหรับอีกชุด constrained surface design ได้คะแนนมากกว่า seating baseline ทั้ง 8 คู่ที่ทดสอบ กำหนดสี่สภาพการมองและสองลักษณะการวางก่อนรัน ตัวเลขนี้ครอบคลุมสองการคลาดที่ระบุ
-- สัมประสิทธิ์ผิวใหม่ a4, a6, anisotropic และ cross เปลี่ยนจาก seating baseline ประมาณ +.463, +.425, −.740 และ −.689 µm ความสูงผิวเปลี่ยนมากสุด 14.26 µm ในกริดสำรวจเส้นผ่านศูนย์กลาง 38 มม. ความหนาจุดบางสุด 1.05 มม. และชั้นคั่น nominal .02 มม.
-- ตัวเลือกขั้นเต็มได้ objective สูงกว่า แต่ตก .01333 ในเงื่อนไขออกแบบหนึ่งกรณีเมื่อยิงรังสีเต็ม จึงเกินขีด .013 เลือกตัวเลือกที่ใช้ระยะ .75 ของขั้น เกณฑ์นี้ใช้ก่อนเปิดชุดตรวจ
-- ตรวจกริด 97 กับ 129 ในสองกรณี ผลต่างสูงสุด .00034 ตรวจ Optiland แยก 52 รังสีในสี่เงื่อนไข ความต่างมากสุดของ optical path 6.31e−9 มม. การตรวจข้าม engine ครอบคลุม ray tracing ของรูปผิวที่กำหนด
-- ผลต่างมัธยฐานแบบค่าสัมบูรณ์ของการเหลื่อมภาพน้ำเงิน–แดงอยู่ที่ .0058 ลิปดา ความคมที่ดีขึ้นในรอบนี้จึงมาพร้อมการเปลี่ยนการเหลื่อมสีเพียงเล็กน้อย
-
-ใช้ constrained surface design เป็นฐานของรอบทดสอบความไวต่อรูปทรงฐานและงบความคลาดรูปผิวก่อนเพิ่มตัวแปรสำหรับปรับผิว รอบนี้ยืนยันเฉพาะแบบสังเคราะห์ −2/−1 D บนฐานเดียว ใช้แสงสามเส้น ความคมจากชิ้นจริง การเปลี่ยนรูปเมื่อติด และผลหลังล้างยังเป็นคำถามสำหรับการวัดบนโต๊ะ

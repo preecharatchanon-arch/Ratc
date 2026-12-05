@@ -1,54 +1,12 @@
-# Assembly tolerance study | เลนส์แปะ constrained surface design ไวต่อการประกบและการวางแค่ไหน
+# Contact geometry and assembly tolerance
 
-constrained surface design เพิ่มความคมในมุมกว้างของแบบจำลองเดิม assembly tolerance study ตรึงผิวเดิมแล้วตรวจว่าผลที่ดีขึ้นจะหายไปเมื่อฐานหรือการวางเปลี่ยน โดยเก็บ MTF สามสีจากตัวรับภาพเดิมและเปรียบในสภาพมองเดียวกัน
+This experiment asked whether a surface that performed well at nominal seating would retain that advantage when carrier curvature, patch shape and alignment varied. The simulations prescribe the assembled geometry. They do not solve for contact force, deformation during mounting or bubble formation.
 
-## ผลที่เปลี่ยนการออกแบบ
+For a rigid patch shaped for an 80 mm carrier, moving to an 82 mm front radius changes the modeled contact gap by about **59 µm** between center and edge. Filling that gap with an index-1.46 layer shifts the modeled central power by **−0.144 D** in the X meridian. The minimum contrast score across five views was **0.061**. It increased to **0.276** after retuning the exit surface for that carrier. The fully conformal model gave **0.278**. The air-filled case omits reflection losses and ghosting, so it isolates only the modeled refractive geometry.
 
-**การแนบเต็มผิวกับการมีชั้นใสเติมช่องว่างให้ผลต่างกันมาก** เมื่อฐานรัศมีหน้าต่างจาก 80 มม. ไป ±2 มม. เรขาคณิตของแผ่นที่คงรูปเดิมต่างจากหลังฐานตรงขอบ 19 มม. ประมาณ 59–62 µm เทียบกับชั้นใส nominal หนา 20 µm ที่ด้านหนึ่งขอบจึงเปิดมาก ส่วนที่อีกด้านผิวจะตัดกันถ้าตรึงระยะกลางเดิม ในการจำลองแบบแข็ง เราขยับแผ่นพอให้ชั้นคั่นหนาอย่างน้อย 20 µm ทั่วหน้าสัมผัส
+Small errors also interacted. At the original scale, 6 of 16 signed combinations met the maximum score-loss rule of 0.020. At half scale, 14 passed. On a separate four-view follow-up, tightening only two power-error terms passed 12 of 16 combinations, while reducing all tested perturbations to 40% passed 16 of 16. The finer-grid replay reproduced the follow-up counts. These limited scenarios identify where to measure sensitivity, with material behavior and manufacturing tolerances still unresolved. [Audit](../../docs/AUDIT.md) · [Bench measurement plan](../../docs/MEASUREMENT.md)
 
-| ฐานและการวาง | กำลังแก้สายตาแนว X ที่ R78 / R82 | คะแนน MTF ต่ำสุด 5 กรณีที่ R78 / R82 |
-|---|---:|---:|
-| แผ่นปรับรูปแนบฐานใหม่ตลอดผิว | −1.999 / −2.001 D | 0.267 / 0.278 |
-| แผ่นผิวเดิมคงรูป ชั้นใสเติมเต็มช่อง | −1.847 / −2.144 D | 0.097 / 0.061 |
-| แผ่นคงรูป ชั้นใสเติมเต็ม ปรับกำลังผิวออกให้เข้ากับฐานแต่ละรุ่น | −2.000 / −2.000 D | 0.276 / 0.276 |
-
-ช่องว่างที่นับนี้เป็นระยะตามแกน ไม่ใช่ความหนาตาม normal ภายใต้แรงกดจริง กรณีสอบเทียบมีการเปลี่ยนความโค้งผิวด้านออกสองแนว ระนาบประกบของแผ่นคงเดิม ไม่มีแบบจำลองแรงยึดหรือการไหลของชั้นใส
-
-สมการประมาณหนึ่งขั้นให้การเปลี่ยนกำลังทั้งชุดเป็น 1000(n_fill−1)(1/R_back,new−1/R_back,nominal) เมื่อรัศมีเป็นมม. เทอมนี้คือผลจากชั้นใสที่เชื่อมรอยต่อของผิวสองความโค้ง ที่ ±2 มม. สมการกับการคำนวณเมทริกซ์ละเอียดต่างกันไม่ถึง .003 D จึงเห็นสาเหตุของการเปลี่ยนได้จากรูปผิวกับดัชนีชั้นสัมผัสโดยตรง ตรวจผล exact ABCD เทียบกับ recurrence ของ constrained surface design แล้วต่างไม่ถึง 1e−10 D ในชุดตรวจ
-
-กรณีให้ช่องทั้งหมดเป็นอากาศช่วยแยกกลไกได้ โดยกำลังคำนวณเปลี่ยนน้อยกว่าแบบเติมชั้นใส แต่คะแนนในรุ่นนี้ใช้การเลี้ยวเบนจากเฟสโดยยังไม่ได้คิดการสูญเสียจากการสะท้อน ภาพซ้อน หรือฟองเฉพาะที่ ผลจึงเหมาะกับการแยกว่าเทอมไหนทำให้กำลังเปลี่ยน
-
-## พารามิเตอร์ที่ต้องคุม
-
-- ตรวจ 64 ระดับความคลาดจาก 8 กลุ่มในแปดสภาพมอง รวม 512 กรณีในรอบกวาดแรก จุดใกล้เกณฑ์และจุดแย่สุดตรวจซ้ำที่ 97 จุดต่อแกน
-- เลื่อน ±0.20 มม. ต่อแกนแบบทแยงได้การสูญเสียสูงสุด .0096 ในการกวาดทีละปัจจัย หมุน ±0.25° เสีย .0171 แต่ ±0.50° เสีย .0354 ในสภาพมองที่ทดสอบ ข้อมูลทิศเดียวของการเลื่อนใช้กำหนดจุดเริ่มวัด
-- ค่าผิวที่เพิ่มกำลังร่วม ±0.01 D บางเครื่องหมายทำให้ MTF ที่คงโฟกัสตก .041 พอให้ตัวรับปรับโฟกัสด้วยกติกาเดียวกันที่ 325 มม. ได้ peak .7161 เดิม และ .7158 เมื่อเพิ่มความคลาด การใช้คะแนนคงโฟกัสเพื่อตรวจความสม่ำเสมอจึงให้ขีดที่เข้ม การมองและการเพ่งจริงต้องอาศัยข้อมูลอื่นเพิ่ม
-- wedge แบบเรียบ ±15 µm ที่ขอบให้ worst loss .0056 การเยื้องความหนานี้จำลองเป็นระนาบลาดตลอดชิ้น ส่วนแสงจากฟองหรือคราบต้องวัดด้วยตัวอย่างจริง
-
-ตัวรับเป็นแบบ common-receiver study ที่คงการเพ่งตามระยะวัตถุที่ประกาศ การกวาดโฟกัสแสดง sensitivity ของการตั้งตัวรับ การทดลองจริงควรเก็บทั้งภาพโฟกัสคงที่และภาพที่โฟกัสใหม่ โดยรักษาสเปกชิ้นงานและแนวมองเหมือนกัน วิธี ray tracing สำหรับแว่นตาของ Atchison และคณะเก็บตำแหน่งอ้างอิงและการหมุนของตาไว้เป็นส่วนหนึ่งของสเปก [Oblique effects with multisegment spectacle lenses](https://pmc.ncbi.nlm.nih.gov/articles/PMC11976504/)
-
-## ความคลาดเมื่อเกิดพร้อมกัน
-
-ให้ทุกตัวแปรมีความคลาดพร้อมกันด้วยชุดเครื่องหมายที่กำหนด 16 ชุด ที่ระดับเต็มของชุดคัดกรอง ผ่านขีดการสูญเสีย .02 เพียง 6/16 ชุด และสูญเสียมากสุด .04470 หลังตรวจกริดละเอียด ที่ครึ่งระดับผ่าน 14/16 ชุด และสูญเสียมากสุด .02213 การผ่านตอนเปลี่ยนปัจจัยเดียวจึงไม่พอสำหรับรับรองการติดตั้ง
-
-ในสามชุดที่แย่ที่สุด การเอาความคลาดกำลังทั้งสองแนวไปทางเดียวกันออก กู้ความต่างคะแนนสูงสุดได้ในค่ามัธยฐาน .0202 การเอาความคลาดกำลังสวนทางกันออกกู้ได้ .0118 จึงเลือกสองตัวนี้ไปคุมเพิ่มในวิธีแรก แล้ววัดคู่กับวิธีลดทุกตัวพร้อมกันในสี่สภาพมองใหม่
-
-| วิธีบนชุดมุมใหม่ | ชุดเครื่องหมายที่ผ่าน | คะแนนตกสูงสุดหลังตรวจซ้ำ |
-|---|---:|---:|
-| ลดครึ่งเฉพาะความคลาดกำลังสองชนิด | 12/16 | .02504 |
-| เหลือ 40% ของชุดคัดกรองทุกตัว | 16/16 | .01687 |
-
-กรณีผ่านใช้ฐาน ±.8 มม., common power และ opposed power ±.002 D ต่อโหมด, freeform ±4% ของส่วนต่างสัมประสิทธิ์ constrained surface design−seating baseline, เลื่อน ±.08 มม. ต่อแกนในแนวทแยงที่ระบุ, หมุน ±.05°, wedge ±2.4 µm ต่อขอบ ค่ากำลังเป็นอินพุตความไวของการคงโฟกัส และการกวาดมี 16 ชุดเครื่องหมาย ตัวเลขจึงใช้ประเมินความละเอียดที่ต้องการในการวัด และยังไม่ใช่ข้อกำหนดผลิตที่รับประกันได้ การเปลี่ยนพจน์ความโค้งต้องนำไปทดสอบร่วมกับสภาพประกบจริง
-
-## ข้อจำกัดและผลที่จะพาไปขั้นถัดไป
-
-กรณีแนบเต็มและกรณีคงรูปคือสองสมมติฐานทางเรขาคณิต ขนาดการเปลี่ยนรูปของแผ่นจริงขึ้นกับวัสดุ แรงกด รัศมีฐาน และการยึดติด งานกลศาสตร์แผ่นบางบนผิวโค้งอธิบายได้ว่าการประกบผิวโค้งอาจสะสมความเค้นและทำให้ผิวเปลี่ยนรูป แต่ผล assembly tolerance study ยังไม่ให้แรงที่ต้องใช้จริง [Sheet on a deformable sphere](https://journals.aps.org/pre/abstract/10.1103/PhysRevE.91.012407)
-
-รายละเอียดชุดวัดที่ไม่ต้องพิมพ์เป้าอยู่ใน Measurement-Plan-TH.md แผนงานให้ใช้ฐานที่ทราบรูปผิวและวัดกำลังทั้งชุดหลังติดเป็นตัวชี้ขาด ก่อนตัดสินว่าจะออกแบบแผ่นให้ปรับตามฐานหรือผลิตเลนส์เฉพาะฐานแต่ละตระกูล ความคมเทียบเลนส์สั่งตัดจริงและความทนล้างต้องใช้ผลจากตัวอย่างจริง
-
-## การรันและข้อมูล
-
-ใช้ Python 3.12 พร้อม NumPy, SciPy และ Matplotlib ตัวแปร OPTICS_WORKERS ใช้ลดจำนวน process ให้เหมาะกับเครื่อง
+[Protocol](Protocol.md) · [Figure](contact-and-assembly.png) · [Interface results](interface.csv) · [Carrier-specific compensation](carrier_specific_compensation.csv) · [Factor sweep](sweep.csv) · [Combined perturbations](revised_joint.csv)
 
 ```bash
 export OPENBLAS_NUM_THREADS=1
@@ -60,5 +18,3 @@ python compensate.py
 python refine.py
 python report.py
 ```
-
-Protocol.md มีแผนก่อนรันในแต่ละรอบ ไฟล์ sweep.csv และ single_factor_summary.csv เก็บความไวรายปัจจัย refocus.csv แยกผลคงโฟกัสและกวาดโฟกัส interface.csv เก็บสภาพรอยต่อ carrier_specific_compensation.csv เก็บผลเปลี่ยนกำลังเฉพาะฐาน และไฟล์ joint*.csv กับ revised_joint*.csv เก็บการทดสอบพร้อมกันทุกปัจจัย

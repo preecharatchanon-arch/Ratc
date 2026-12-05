@@ -10,7 +10,7 @@ This is a computational design study. The archive contains model inputs, code, o
 | Seating screen replay | 768 signed perturbation cases | The regenerated CSV matched the archived CSV byte for byte. |
 | Held-out surface-design replay | Baseline, initial design and constrained design on the same 16 recorded viewing conditions at 97 grid points per pupil axis | All 48 three-line MTF scores matched the frozen CSV at the stored numerical precision in this environment. The constrained design improved 13/16 cases against the baseline. Its worst paired change was −0.01194. All 16 cases had full modeled aperture coverage. |
 | R82 interface replay | Three gap models and the power-adjusted case, each scored in the same five conditions | All 20 contrast scores matched the archived numbers in this environment. The reported −0.144 D is a computed back-vertex power shift in the X meridian relative to the R80 nominal design. |
-| Combined assembly perturbation replay | All 32 signed scenarios × four test conditions at 97 grid points per axis | Reducing all input amplitudes to 40% gave 16/16 passes at the 0.020 score-loss rule (worst loss 0.01687). Targeting only two power modes gave 12/16 (worst loss 0.02504). The original table refined a subset of scenarios after a 65-point sweep. This audit uses the finer grid throughout. |
+| Combined assembly perturbation replay | All 32 signed scenarios × four test conditions at 97 grid points per axis | Reducing all input amplitudes to 40% gave 16/16 passes at the 0.020 score-loss rule (worst loss 0.01687). Targeting only two power modes gave 12/16 (worst loss 0.02504). The archived table refined a subset of scenarios after a 65-point sweep. This audit uses the finer grid throughout. |
 
 The run summaries are available for [seating baseline](audit/seating-replay.json), [constrained surface design](audit/held-out-replay.json), and [assembly tolerance study](audit/assembly-replay.json). The retained scripts read the historical results without changing them. The replays use the archived algorithms and parameters inside the pinned Python environment. They test computational repeatability. The diffraction calculation and the physical assembly remain outside this replay’s independent validation.
 
@@ -34,7 +34,7 @@ The constrained design and assembly studies use refractive rays to compute geome
 | Assembly sensitivity, material assumptions and R82 comparison | [Protocol](../experiments/contact-and-assembly-tolerance/Protocol.md) · [Interface data](../experiments/contact-and-assembly-tolerance/interface.csv) · [Compensation data](../experiments/contact-and-assembly-tolerance/carrier_specific_compensation.csv) · [Combined signed inputs](../experiments/contact-and-assembly-tolerance/revised_joint_settings.csv) |
 | Remaining physical questions | [No-print measurement plan](../experiments/contact-and-assembly-tolerance/Measurement-Plan-TH.md) · [Research sources](RESEARCH.md) |
 
-Reproduce from the repository root with Python 3.12. The fixed environment is in [requirements.txt](../requirements.txt). All commands refer to model tests. The assembly replay uses four workers by default and accepts the `OPTICS_WORKERS` environment variable.
+Reproduce from the optical-overlay project directory with Python 3.12. The fixed environment is in [requirements.txt](../requirements.txt). All commands refer to model tests. The assembly replay uses four workers by default and accepts the `OPTICS_WORKERS` environment variable.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -45,4 +45,4 @@ OPENBLAS_NUM_THREADS=1 python tools/replay.py assembly
 python figures/build_overview.py
 ```
 
-A physical validation would need a specified same-prescription lens benchmark, repeatability information for the measurement apparatus, and controlled measurements of assembled power, image contrast, reseating, and washing. [OpticStudio diffraction-method notes](https://optics.ansys.com/hc/en-us/articles/42661795535251-What-is-the-difference-between-the-FFT-and-Huygens-PSF)
+The bench plan describes how to choose a same-prescription reference and measure focus, power and contrast before and after reseating and washing. [Bench measurement plan](MEASUREMENT.md) [OpticStudio diffraction-method notes](https://optics.ansys.com/hc/en-us/articles/42661795535251-What-is-the-difference-between-the-FFT-and-Huygens-PSF)
