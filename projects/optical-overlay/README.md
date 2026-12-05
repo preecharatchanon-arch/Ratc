@@ -2,9 +2,13 @@
 
 A computational optics study of a removable refractive patch on a curved spectacle carrier. The central question is how much image contrast the patch can preserve when the eye looks away from the optical center and when the patch and carrier differ in curvature. The main design comparison uses −2.00 D sphere and −1.00 D cylinder on a 38 mm rear-mounted patch.
 
-![Two simulated results: held-out contrast gains and the effect of compensating a filled contact gap](figures/research-overview.svg)
+[3D lens explorer](visual/lens-explorer.html) · [Study map](docs/STUDY-MAP.md) · [Evidence and reproduction](docs/AUDIT.md)
 
-*The panels use separate test sets. The left compares two surface designs on the same 16 viewing conditions. The right compares three modeled assemblies on the same five viewing conditions for an 82 mm carrier front radius.* [Figure guide and source tables](docs/FIGURES.md)
+![Cross-section of the carrier, contact layer and patch alongside a map of the exit-surface change with two traced ray footprints](figures/lens-geometry.png)
+
+The carrier, contact layer and patch entrance are identical between the two designs. The largest sampled change on the exit surface is **14.26 µm** across the 38 mm aperture. The outlines mark where light for two held-out views crosses that surface. Those views show the largest gain and loss in the saved contrast scores. [Figure guide](docs/FIGURES.md)
+
+To rotate the two stacks side by side, open the [3D lens explorer](visual/lens-explorer.html) on GitHub, choose **Download raw file**, and open the saved HTML in a browser. Select any of the 16 held-out views to see its traced footprint and paired scores.
 
 ## What changed the design
 
@@ -20,11 +24,12 @@ The project contains computational results and a bench measurement plan. Physica
 
 ## Research record
 
-- **Model setup and alignment.** [Paraxial bench](experiments/paraxial-design/OpticsBench.html), [3D ray tracing](experiments/three-dimensional-ray-tracing/README.md), [rotating pupil](experiments/rotating-pupil/README.md), [mounting sensitivity](experiments/mounting-sensitivity/README.md), and [seating tolerance](experiments/seating-tolerance/README.md).
-- **What caused blur.** [Through-focus analysis](experiments/through-focus-analysis/README.md), [common-receiver comparison](experiments/common-receiver/README.md), and [aberration and lateral-color tests](experiments/aberration-diagnostics/README.md).
-- **Design decisions.** [Surface and material screening](experiments/surface-and-material-screen/README.md), [direction-constrained surface design](experiments/constrained-surface-design/README.md), and [contact and assembly tolerance](experiments/contact-and-assembly-tolerance/README.md).
-
-[Evidence ledger](docs/EVIDENCE.md) · [Figures and underlying data](docs/FIGURES.md) · [Research sources](docs/RESEARCH.md)
+| Start here | What you’ll find |
+|---|---|
+| [Study map](docs/STUDY-MAP.md) | How the question changed from early ray tracing to surface optimization and contact tolerance. |
+| [Figures and source tables](docs/FIGURES.md) | Geometry, optical comparisons and the data behind each figure. |
+| [Bench measurement plan](docs/MEASUREMENT.md) | A same-prescription comparison, reseating controls and the camera alignment tool. |
+| [Evidence ledger](docs/EVIDENCE.md) · [Research sources](docs/RESEARCH.md) | The original calculations, assumptions and references. |
 
 ## Reproduce
 

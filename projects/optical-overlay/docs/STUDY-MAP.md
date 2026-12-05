@@ -1,0 +1,31 @@
+# Study map
+
+The project started by asking where a removable patch could sit on a curved spectacle carrier and still deliver the intended power. The simulations then exposed three different failure modes: oblique rays missing the patch, contrast falling in particular gaze directions, and power changing when the carrier and patch no longer fit. Each change to the model addresses one of those problems.
+
+## Establish the optical geometry
+
+| Study | What changed | What it established and where it stops |
+|---|---|---|
+| [Paraxial design](../experiments/paraxial-design/) | The first model treated rays close to the optical axis. | Established how curvature, spacing and index set near-axis power. Off-axis clarity still required a three-dimensional model. The offline HTML is a teaching tool. |
+| [Three-dimensional ray tracing](../experiments/three-dimensional-ray-tracing/) | Compared front and rear mounting and traced rays at oblique angles. | Screened placement, residual ray spread and approximate power matching against a modeled meniscus. The pupil stayed fixed and the study did not calculate image contrast. |
+| [Rotating pupil](../experiments/rotating-pupil/) | Moved the pupil with gaze and tested patch diameters. | Mapped where the full ray bundle remained within the patch aperture and identified off-axis clipping as a design constraint. The wavefront comparison depended on its modeled reference. |
+| [Mounting sensitivity](../experiments/mounting-sensitivity/) | Added one-at-a-time errors in seating and shape. | Identified errors worth testing together and specified a dry registration fixture. The error sizes were prescribed. |
+| [Seating tolerance](../experiments/seating-tolerance/) | Combined signed seating errors over 768 conditions. | Found that the tighter registration settings retained more modeled phase-only contrast in the tested cases. The camera tool can track in-plane reseating, while actual seating repeatability remains unmeasured. |
+
+## Find the source of contrast loss
+
+| Study | What changed | What it established and where it stops |
+|---|---|---|
+| [Through-focus analysis](../experiments/through-focus-analysis/) | Swept focus and varied the comparison lens. | The sign of the best focus adjustment depended on the comparator. This motivated sending each optic to the same receiver. |
+| [Common receiver](../experiments/common-receiver/) | Formed images with the same idealized receiver for both optics. | A single focus correction selected on the development views made the worst test view worse. The result pointed toward direction-specific correction. |
+| [Aberration diagnostics](../experiments/aberration-diagnostics/) | Removed defocus and astigmatic wavefront terms and aligned the different wavelength images in software. | Both the quadratic wavefront terms and lateral color reduced modeled contrast. The removals quantified losses under the model and did not implement a physical correction. |
+
+## Change the design and stress the assembly
+
+| Study | What changed | What it established and where it stops |
+|---|---|---|
+| [Initial surface and material screen](../experiments/surface-and-material-screen/) | Varied the exit-surface shape and screened a carrier/material alternative. | One surface improved the minimum score but failed the allowable loss in an individual direction. The alternate carrier changed multiple properties, leaving the isolated material effect unresolved. |
+| [Direction-constrained surface design](../experiments/constrained-surface-design/) | Added individual score floors during fitting and evaluated 16 fresh numerical viewing conditions. | Improved the minimum score and kept the worst paired loss within 0.020. The [lens comparison](../figures/lens-geometry.png) shows the actual surface difference and traced ray footprints for this experiment. |
+| [Contact and assembly tolerance](../experiments/contact-and-assembly-tolerance/) | Prescribed rigid, gap-filled and conformal assemblies and tested carrier-specific compensation. | Carrier mismatch changed central power and contrast in the model. Compensation recovered much of the gap-filled contrast loss for the tested carrier. Material conformance, scatter and wash durability carry forward to the [measurement plan](MEASUREMENT.md). |
+
+For original inputs and results, see the [evidence ledger](EVIDENCE.md) and [archives](../archives/).

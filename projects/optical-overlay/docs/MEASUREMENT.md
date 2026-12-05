@@ -8,3 +8,7 @@ The first goal is to distinguish an optical change caused by seating or carrier 
 4. **Separate reseating from washing.** When samples are available, compare dry removal and reseating with removal, washing and reseating after drying. Match the cycle counts and post-seating measurement conditions. Record pose, power, contrast, visible bubbles, haze and ghost images for each sample and cycle.
 
 If restoring the measured pose restores contrast, investigate registration. If the pose returns but power shifts, inspect the curvature and contact gap. Contrast loss with stable power and pose calls for a separate check for flare, scatter or ghosting. [Assembly data and model assumptions](../experiments/contact-and-assembly-tolerance/README.md) · [Original Thai measurement plan](../experiments/contact-and-assembly-tolerance/Measurement-Plan-TH.md)
+
+## Alignment tool
+
+Download the [offline alignment bench](../experiments/seating-tolerance/AlignmentBench.html) and open it in a browser. The Thai-language tool accepts camera images with planar fiducials, uses the first image as a reference and exports in-plane shift and rotation. Its synthetic-image check exercises the registration calculation. Real repeatability depends on camera stability, calibration and the fiducial measurements. Use a separate instrument for power and a calibrated method for curved-surface gap or sag.

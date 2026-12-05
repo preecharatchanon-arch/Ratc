@@ -2,7 +2,17 @@
 
 Each figure links to its source tables. Compare paired results within the same study, since earlier experiments used different optical references and contrast metrics.
 
-## Start here
+## Geometry and ray footprints
+
+The [geometry figure](../figures/lens-geometry.png) shows the nominal stack in cross-section and maps the axial sag difference of the two exit surfaces in micrometres. Positive values mean the constrained surface sits farther toward the modeled receiver. The change is largest near the edge. The first three interfaces share the baseline geometry.
+
+The [3D lens explorer](../visual/lens-explorer.html) displays the same nominal cross-section in two synchronized, rotatable models, with the carrier cropped to the patch aperture. It uses equal axis scales by default. The axial scale toggle exaggerates Z by a factor of five. The difference map and 3D outline show where 96 pupil rim rays and a chief ray meet the exit surface of the constrained design at 587.56 nm. The 16 selectable paired scores come directly from the held-out table and summarize three simulated wavelengths. The case selection preserves the original viewing conditions and does not rerun the optimizer.
+
+[Surface coefficients](../experiments/constrained-surface-design/selected_surface.csv) · [Per-case scores](../experiments/constrained-surface-design/validation.csv) · [Surface sampling and ray-trace generator](../visual/build_visuals.py)
+
+From the project directory, run `OPENBLAS_NUM_THREADS=1 python visual/build_visuals.py` to regenerate the static figure and the offline HTML.
+
+## Summary results
 
 ![Summary: seating baseline and constrained surface design held-out MTF scores, and R82 gap-filled, power-adjusted, and conformal cases](../figures/research-overview.svg)
 
@@ -30,6 +40,6 @@ The left panel compares the baseline and constrained surfaces under 16 held-out 
 | Aberration diagnostics | [Defocus, cylinder, and color-dependent shift](../experiments/aberration-diagnostics/aberration-and-color.png) | [Ablation](../experiments/aberration-diagnostics/ablation.csv) · [Overlay color](../experiments/aberration-diagnostics/dispersion.csv) · [Reference color](../experiments/aberration-diagnostics/reference_dispersion.csv) |
 | Initial surface design | [Three-wavelength contrast and the failed holdout criterion](../experiments/surface-and-material-screen/surface-material-screen.png) | [Held-out results](../experiments/surface-and-material-screen/held.csv) · [Decision log](../experiments/surface-and-material-screen/decision.log) |
 
-The paraxial and seating experiments also include interactive offline pages. [Paraxial optical bench](../experiments/paraxial-design/OpticsBench.html) · [Alignment bench](../experiments/seating-tolerance/AlignmentBench.html)
+The [paraxial optical bench](../experiments/paraxial-design/OpticsBench.html) is an introductory Thai-language simulator for power and focus. For the photo-based alignment tool, see the [bench measurement plan](MEASUREMENT.md#alignment-tool).
 
 The 3D ray-tracing, aperture, and mounting figures can be regenerated with `python figures/build_early_figures.py` from this project directory.

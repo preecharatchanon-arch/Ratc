@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical overlay · Surface and ray explorer</title>
+<style>
+:root{color-scheme:light;--ink:#172c3d;--muted:#526779;--line:#d4e0e8;--bg:#eff4f7;--paper:#fbfdfe;--teal:#136f65}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(18px,4vw,52px)}h1,h2,h3,p{margin:0}
+h1{font-family:Georgia,serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:normal;line-height:1.05;margin:.22em 0 .36em}
+h2{font-size:1.2rem}h3{font-size:1rem}.eyebrow{font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-size:.75rem}
+header p{max-width:72ch;color:var(--muted)}section{margin-top:25px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;color:var(--muted)}
+button,select,input{font:inherit}button,select{padding:.45em .65em;background:white;border:1px solid #aebfc9;border-radius:6px;color:var(--ink)}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #148f82;outline-offset:3px}
+.orbit,.detail{display:grid;gap:12px;grid-template-columns:1fr 1fr}.card{border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:15px;min-width:0}
+.canvas-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.small,figcaption{font-size:.86rem;color:var(--muted)}canvas{display:block;width:100%;aspect-ratio:1.63;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+#map{aspect-ratio:1.3;cursor:crosshair;touch-action:auto}.case-results{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+dl{margin:0;border-top:2px solid var(--line);padding-top:7px}dt{font-size:.79rem;color:var(--muted)}dd{margin:0;font-size:clamp(1rem,3vw,1.55rem);font-variant-numeric:tabular-nums}
+#view{max-width:100%;margin-top:6px}.notes{display:grid;gap:.65rem}.notes p{color:var(--muted)}
+@media(max-width:720px){.orbit,.detail{grid-template-columns:1fr}.card{padding:13px}.case-results{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Computational optics · 38 mm aperture</p>
+<h1>Where the lens changes</h1>
+<p>Compare two optical stacks for −2 D sphere and −1 D cylinder. They share the carrier and contact layer. The optimization changes the exit surface of the corrective patch. The carrier is shown within the 38 mm patch aperture.</p>
+</header>
+<section aria-labelledby="orbit-label">
+<div class="toolbar"><h2 id="orbit-label">Optical stack</h2>
+<label><input type="checkbox" id="stretch"> Expand axial scale ×5</label>
+<button type="button" id="reset">Reset orientation</button></div>
+<p class="small">Drag either model or use the arrow keys to rotate both. <span id="scale-label">Equal X, Y and Z scales.</span> Teal marks the corrective patch. The thin contact layer lies between the patch and carrier. The outlined pupil footprint follows the constrained design as it rotates.</p>
+<div class="orbit">
+<div class="card"><div class="canvas-title"><h3>Baseline</h3><span class="small">Nominal seating</span></div><canvas id="baseline" tabindex="0" aria-label="Rotatable 3D baseline optical stack"></canvas></div>
+<div class="card"><div class="canvas-title"><h3>Constrained design</h3><span class="small">Same central power</span></div><canvas id="selected" tabindex="0" aria-label="Rotatable 3D constrained optical stack"></canvas></div>
+</div>
+</section>
+<section class="detail" aria-label="Surface difference and held-out results">
+<div class="card">
+<h2>Exit-surface difference</h2>
+<p class="small" id="limits"></p>
+<canvas id="map" aria-label="Exit sag difference and the selected ray footprint"></canvas>
+<p class="small" id="probe">Move over the map to sample axial sag difference.</p>
+</div>
+<div class="card">
+<h2>Where this view lands</h2>
+<label for="view" class="small">Held-out viewing condition</label><br>
+<select id="view"></select>
+<div class="toolbar" style="margin-top:10px"><button id="best">Largest gain</button><button id="worst">Largest loss</button></div>
+<div class="case-results" aria-live="polite">
+<dl><dt>Baseline MTF</dt><dd id="score-a"></dd></dl>
+<dl><dt>Constrained MTF</dt><dd id="score-b"></dd></dl>
+<dl><dt>Paired change</dt><dd id="score-d"></dd></dl>
+</div>
+<div class="notes">
+<p>The outline traces the pupil rim at the exit surface for the selected view. The dot is its chief-ray intersection. Both use the constrained design at 587.56 nm.</p>
+<p>The numbers are the saved three-wavelength MTF scores for this case. Moving between cases reads existing results. The model data specify geometry and modeled contrast. The surface models show geometry. The simulations leave transmission and haze unmeasured.</p>
+</div>
+</div>
+</section>
+</main>
+<script type="application/json" id="lens-data">__LENS_DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.querySelector("#lens-data").textContent);
+const el=id=>document.getElementById(id);
+const {radius,rings,segments,points,surfaces,cases,limits}=data;
+const mesh=[];
+const delta=surfaces[4].map((v,i)=>(v-surfaces[3][i])*1000);
+for(let r=0;r<rings-1;r++){
+ for(let j=0;j<segments;j++){
+  const a=r*segments+j,b=r*segments+(j+1)%segments;
+  mesh.push([a,b,b+segments,a+segments]);
+ }
+}
+let yaw=.45,pitch=.86,active=data.peak,interaction=null,mapLayout;
+const rgba=(c,a=1)=>`rgba(${c.join(",")},${a})`;
+function color(t){
+ const stops=[[39,32,76],[47,100,139],[45,154,143],[239,220,118]];
+ const n=Math.max(0,Math.min(3,t*3)),i=Math.min(2,Math.floor(n)),f=n-i;
+ return stops[i].map((v,k)=>Math.round(v+(stops[i+1][k]-v)*f));
+}
+function canvas(id){
+ const node=el(id),rect=node.getBoundingClientRect(),ratio=Math.min(2,window.devicePixelRatio||1);
+ const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+ const width=Math.round(ratio*w),height=Math.round(ratio*h);
+ if(node.width!==width||node.height!==height){node.width=width;node.height=height}
+ const ctx=node.getContext("2d");
+ ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+ return {ctx,w,h};
+}
+function polygon(ctx,points,fill,edge){
+ ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);
+ for(const [x,y] of points.slice(1))ctx.lineTo(x,y);
+ ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+ if(edge){ctx.strokeStyle=edge;ctx.stroke()}
+}
+function drawFootprint(ctx,lines){
+ ctx.beginPath();ctx.moveTo(...lines[1].slice(0,2));
+ lines.slice(2).forEach(([x,y])=>ctx.lineTo(x,y));ctx.closePath();
+ ctx.strokeStyle="#142436";ctx.lineWidth=3.4;ctx.stroke();
+ ctx.strokeStyle="#fff5c9";ctx.lineWidth=1.5;ctx.stroke();
+ const [x,y]=lines[0];
+ ctx.beginPath();ctx.arc(x,y,3.4,0,2*Math.PI);ctx.fillStyle="#fff5c9";ctx.fill();
+ ctx.strokeStyle="#142436";ctx.lineWidth=1.3;ctx.stroke();
+}
+function renderStack(id,exit){
+ const {ctx,w,h}=canvas(id);
+ const stretch=el("stretch").checked?5:1;
+ const scale=Math.min(w*.42/radius,h*.41/radius);
+ const cp=Math.cos(pitch),sp=Math.sin(pitch),cs=Math.cos(yaw),ss=Math.sin(yaw);
+ function project(x,y,z){
+  const u=x*cs-y*ss,v=x*ss+y*cs,zz=(z-1.6)*stretch;
+  return [w/2+u*scale,h/2-(v*sp+zz*cp)*scale,-v*cp+zz*sp];
+ }
+ const projections=[0,1,2,exit].map(k=>points.map(([x,y],i)=>project(x,y,surfaces[k][i])));
+ const facets=[];
+ const push=(quad,fill,edge)=>facets.push({quad,fill,edge,depth:quad.reduce((s,p)=>s+p[2],0)/quad.length});
+ const face=sp>=0?3:0;
+ for(const q of mesh){
+  const sag=surfaces[face===3?exit:0][q[0]];
+  const r=Math.max(0,Math.min(1,sag/6.5));
+  const fill=face===3?[126-28*r,205-38*r,193-19*r]:[176-43*r,204-32*r,225-29*r];
+  push(q.map(i=>projections[face][i]),rgba(fill),"rgba(250,255,255,.15)");
+ }
+ const edgeStart=(rings-1)*segments;
+ const colors=["#527aa0","#946518","#267c70"];
+ for(let j=0;j<segments;j++){
+  const a=edgeStart+j,b=edgeStart+(j+1)%segments;
+  for(let k=0;k<3;k++)push([projections[k][a],projections[k][b],projections[k+1][b],projections[k+1][a]],colors[k]);
+ }
+ facets.sort((a,b)=>a.depth-b.depth);
+ ctx.lineWidth=.4;facets.forEach(f=>polygon(ctx,f.quad,f.fill,f.edge));
+ if(exit===4 && sp>.25)drawFootprint(ctx,cases[active].footprint.map(p=>project(...p)));
+ ctx.fillStyle="#526779";ctx.font="12px system-ui";
+ ctx.fillText("38 mm model diameter",10,h-10);
+}
+function renderMap(){
+ const {ctx,w,h}=canvas("map");
+ const width=Math.min(w-67,h-58),s=width/(2*radius),cx=(w-33)/2,cy=h/2-9;
+ const project=([x,y])=>[cx+x*s,cy-y*s];
+ mapLayout={cx,cy,s};
+ for(const q of mesh){
+  const m=q.reduce((p,i)=>p+delta[i],0)/q.length;
+  const c=rgba(color((m-limits[0])/(limits[1]-limits[0])));
+  polygon(ctx,q.map(i=>project(points[i])),c,c);
+ }
+ ctx.beginPath();ctx.arc(cx,cy,radius*s,0,2*Math.PI);ctx.strokeStyle="#25465b";ctx.lineWidth=1;ctx.stroke();
+ drawFootprint(ctx,cases[active].footprint.map(project));
+ const bar=cx+width/2+14;
+ for(let i=0;i<72;i++){ctx.fillStyle=rgba(color(1-i/71));ctx.fillRect(bar,cy-width/2+i*width/72,8,width/72+1)}
+ ctx.fillStyle="#43566a";ctx.font="11px system-ui";
+ ctx.fillText(limits[1].toFixed(2),bar+11,cy-width/2+9);
+ ctx.fillText(limits[0].toFixed(2),bar+11,cy+width/2);
+ ctx.fillText("µm",bar+9,cy+width/2+14);
+ ctx.fillText("X (mm)",cx-19,cy+width/2+18);
+ ctx.save();ctx.translate(cx-width/2-12,cy+18);ctx.rotate(-Math.PI/2);ctx.fillText("Y (mm)",0,0);ctx.restore();
+}
+let scheduled=false;
+function draw(){
+ if(scheduled)return;
+ scheduled=true;requestAnimationFrame(()=>{
+  scheduled=false;renderStack("baseline",3);renderStack("selected",4);renderMap();
+  el("scale-label").textContent=el("stretch").checked?"Z exaggerated ×5.":"Equal X, Y and Z scales.";
+ });
+}
+function choose(i){
+ active=i;el("view").value=i;const {scores:[a,b]}=cases[i],d=b-a;
+ el("score-a").textContent=a.toFixed(3);el("score-b").textContent=b.toFixed(3);
+ el("score-d").textContent=(d>=0?"+":"−")+Math.abs(d).toFixed(3);draw();
+}
+cases.forEach(({distance,field,azimuth,pupil},i)=>{
+ const option=document.createElement("option");option.value=i;
+ option.textContent=`${i+1} · ${distance===null?"Infinity":distance+" mm"} · ${field}° gaze · ${azimuth}° azimuth · ${pupil} mm pupil`;
+ el("view").append(option);
+});
+el("view").addEventListener("change",()=>choose(Number(el("view").value)));
+el("best").onclick=()=>choose(data.peak);el("worst").onclick=()=>choose(data.worst);
+el("limits").textContent=`Constrained minus baseline. Sampled range ${limits[0].toFixed(2)} to +${limits[1].toFixed(2)} µm.`;
+el("stretch").onchange=draw;el("reset").onclick=()=>{yaw=.45;pitch=.86;el("stretch").checked=false;draw()};
+for(const id of ["baseline","selected"]){
+ const node=el(id);
+ node.addEventListener("pointerdown",e=>{node.setPointerCapture(e.pointerId);interaction=[e.clientX,e.clientY]});
+ node.addEventListener("pointermove",e=>{
+  if(!interaction)return;
+  yaw+=(e.clientX-interaction[0])*.009;pitch+= (e.clientY-interaction[1])*.009;
+  interaction=[e.clientX,e.clientY];draw();
+ });
+ for(const name of ["pointerup","pointercancel","lostpointercapture"])node.addEventListener(name,()=>{interaction=null});
+ node.addEventListener("keydown",e=>{
+  const moves={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]};
+  if(!moves[e.key])return;
+  e.preventDefault();yaw+=moves[e.key][0];pitch+=moves[e.key][1];draw();
+ });
+}
+el("map").addEventListener("pointermove",e=>{
+ const rect=el("map").getBoundingClientRect(),{cx,cy,s}=mapLayout;
+ const x=(e.clientX-rect.left-cx)/s,y=-(e.clientY-rect.top-cy)/s;
+ if(Math.hypot(x,y)>radius){el("probe").textContent="Outside the modeled aperture.";return}
+ let best=Infinity,sample=0;
+ points.forEach(([u,v],i)=>{const d=(x-u)**2+(y-v)**2;if(d<best){best=d;sample=i}});
+ const [u,v]=points[sample];
+ el("probe").textContent=`Nearest mesh sample · X ${u.toFixed(1)} mm, Y ${v.toFixed(1)} mm · ${delta[sample].toFixed(2)} µm`;
+});
+new ResizeObserver(draw).observe(document.querySelector("main"));
+choose(data.peak);
+</script>
+</body>
+</html>
