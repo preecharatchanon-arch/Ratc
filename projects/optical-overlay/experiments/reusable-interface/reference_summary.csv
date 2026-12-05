@@ -1,0 +1,9 @@
+sphere_d,subset,design,reference,matched,total,candidate_median,reference_median,median_ratio,worst_paired_delta,candidate_wins,passes
+-5,previous,Full correction patch,Modeled meniscus +6 D front,10,10,0.2677091169476721,0.2720865029725447,0.9839117854908285,-0.11467664460065552,6,False
+-5,previous,Powered carrier + patch,Modeled meniscus +6 D front,10,10,0.34091884742768,0.2720865029725447,1.2529796358993996,-0.12100268061593444,6,False
+-5,new,Full correction patch,Modeled meniscus +6 D front,12,12,0.25808995682547053,0.17434881159498072,1.480308093094571,-0.1807529138640186,10,False
+-5,new,Powered carrier + patch,Modeled meniscus +6 D front,12,12,0.25996502956470563,0.17434881159498072,1.4910628136004438,-0.1792912365052055,10,False
+-9,previous,Full correction patch,Modeled meniscus +6 D front,10,10,0.29811962170786716,0.23799106018206437,1.252650504938312,-0.09509569689598185,8,False
+-9,previous,Powered carrier + patch,Modeled meniscus +6 D front,10,10,0.2730846107359636,0.23799106018206437,1.1474574319180413,-0.08571523633945421,5,False
+-9,new,Full correction patch,Modeled meniscus +6 D front,12,12,0.2421663842179213,0.24027712083448555,1.0078628517641393,-0.15183467995566297,7,False
+-9,new,Powered carrier + patch,Modeled meniscus +6 D front,12,12,0.22619294315089783,0.24027712083448555,0.9413836089151011,-0.1273720930983243,7,False

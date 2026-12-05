@@ -32,6 +32,10 @@ The left panel compares the baseline and constrained surfaces under 16 held-out 
 
 The [high-minus comparison](../experiments/high-minus-feasibility/high-minus-comparison.svg) shows how patch edge thickness and worst-view simulated contrast change from −2 D to −9 D sphere with the cylinder held at −1 D. Solid lines show each architecture before fitting. In the contrast panel, triangles show the fitted candidates. [Study and source tables](../experiments/high-minus-feasibility/README.md)
 
+## Reusability and spectacle-lens comparison
+
+The [reusable interface figure](../experiments/reusable-interface/comparison.svg) shows the contrast penalty as the exit responds less to curvature changes, and the worst paired losses against a fitted numerical reference. [Interface summary](../experiments/reusable-interface/interface_summary.csv) · [Paired reference summary](../experiments/reusable-interface/reference_summary.csv)
+
 ## Earlier studies
 
 | Study | Figure | Evidence |
