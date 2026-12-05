@@ -28,4 +28,6 @@ The project started by asking where a removable patch could sit on a curved spec
 | [Direction-constrained surface design](../experiments/constrained-surface-design/) | Added individual score floors during fitting and evaluated 16 fresh numerical viewing conditions. | Improved the minimum score and kept the worst paired loss within 0.020. The [lens comparison](../figures/lens-geometry.png) shows the actual surface difference and traced ray footprints for this experiment. |
 | [Contact and assembly tolerance](../experiments/contact-and-assembly-tolerance/) | Prescribed rigid, gap-filled and conformal assemblies and tested carrier-specific compensation. | Carrier mismatch changed central power and contrast in the model. Compensation recovered much of the gap-filled contrast loss for the tested carrier. Material conformance, scatter and wash durability carry forward to the [measurement plan](MEASUREMENT.md). |
 
+| [High-minus feasibility](../experiments/high-minus-feasibility/README.md) | Recalibrated the bench to −5 D and −9 D and fitted separate exit surfaces. | A powered carrier reduced patch edge thickness. Fitting recovered nominal contrast, and the mounting stress tests checked how much of that gain survived a carrier mismatch. |
+
 For original inputs and results, see the [evidence ledger](EVIDENCE.md) and [archives](../archives/).

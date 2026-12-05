@@ -28,6 +28,10 @@ The left panel compares the baseline and constrained surfaces under 16 held-out 
 
 **Assembly sensitivity.** The panels quantify prescribed surface and mounting errors, combined signed perturbations, spherical gap geometry and axial phase-based MTF. The air-filled control omits reflection and ghosting. [Protocol](../experiments/contact-and-assembly-tolerance/Protocol.md) · [Results](../experiments/contact-and-assembly-tolerance/README.md) · [Measurement plan in Thai](../experiments/contact-and-assembly-tolerance/Measurement-Plan-TH.md)
 
+## Higher minus powers
+
+The [high-minus comparison](../experiments/high-minus-feasibility/high-minus-comparison.svg) shows how patch edge thickness and worst-view simulated contrast change from −2 D to −9 D sphere with the cylinder held at −1 D. Solid lines show each architecture before fitting. In the contrast panel, triangles show the fitted candidates. [Study and source tables](../experiments/high-minus-feasibility/README.md)
+
 ## Earlier studies
 
 | Study | Figure | Evidence |

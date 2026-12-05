@@ -16,6 +16,10 @@ The first surface optimization raised the minimum contrast score from **0.108 to
 
 The mounting study found a separate problem. On a carrier with an 82 mm front radius, a rigid patch shaped for an 80 mm carrier leaves an uneven gap. Fully filling that gap with a simulated material of refractive index 1.46 shifted modeled central power by **−0.144 D** in the X meridian. Retuning the patch’s exit curvature for that carrier increased the five-case minimum score from **0.061 to 0.276**. Whether a real removable patch bends to follow the carrier or retains a gap is an open measurement question. [Contact models and compensation results](experiments/contact-and-assembly-tolerance/README.md)
 
+## Scaling to stronger prescriptions
+
+A separate [high-minus feasibility study](experiments/high-minus-feasibility/README.md) extends the rotating-pupil model to −5 D and −9 D sphere, each with −1 D cylinder. At −9 D, a thinner patch is possible by putting most of the power into a matched carrier. The study reports the trade between thickness and nominal contrast, plus the loss under a rigid mounting mismatch.
+
 ## How to read the evidence
 
 The contrast score summarizes the **simulated modulation transfer function (MTF)**, which describes how much contrast an optical system preserves for details of a given size. The score uses 20 and 45 cycles per degree and three discrete wavelengths. The model traces light through prescribed surfaces into an idealized receiver. It separates contrast, lateral color and aperture coverage. Optiland cross-checked selected ray paths under shared geometry and material assumptions. The code replay checked the numerical results separately. [Metric definition, audit and run logs](docs/AUDIT.md)
