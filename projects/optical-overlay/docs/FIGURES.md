@@ -36,6 +36,10 @@ The [high-minus comparison](../experiments/high-minus-feasibility/high-minus-com
 
 The [reusable interface figure](../experiments/reusable-interface/comparison.svg) shows the contrast penalty as the exit responds less to curvature changes, and the worst paired losses against a fitted numerical reference. [Interface summary](../experiments/reusable-interface/interface_summary.csv) · [Paired reference summary](../experiments/reusable-interface/reference_summary.csv)
 
+## Near-focus recovery and bending
+
+The [method comparison](../experiments/design-recovery/method-comparison.svg) shows the change in fixed-receiver contrast after moving the stack and recalibrating its distance power at the pupil. It also compares the worst loss from two prescribed deformation modes. [Study and source data](../experiments/design-recovery/README.md)
+
 ## Earlier studies
 
 | Study | Figure | Evidence |

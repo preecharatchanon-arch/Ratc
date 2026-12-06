@@ -1,0 +1,4 @@
+check,paired_cases,max_score_delta
+optical_offset,160,0.001301173019435331
+bending,96,0.0009788634768121973
+spacing_and_refit,44,0.0007893114970801279

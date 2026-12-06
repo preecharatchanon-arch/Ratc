@@ -24,6 +24,8 @@ A separate [high-minus feasibility study](experiments/high-minus-feasibility/REA
 
 The [reusable interface study](experiments/reusable-interface/README.md) traces a fixed prescription as a patch is reseated on different modeled carriers. It compares bending both faces with bending just the contact face. It also tests the two overlay architectures against a separately fitted single-element spectacle-lens model. The [wash and reseat plan](experiments/reusable-interface/Bench-Plan.md) defines how to isolate handling, cleaning and measurement drift in physical samples.
 
+The [design recovery study](experiments/design-recovery/README.md) separates finite-distance focus error from wider-field aberrations. It tests vertex spacing with recalibration and shows that a second bending model can preserve central power while losing off-axis contrast. The carrier-window sweep gives the first numerical matching targets for the bench comparison.
+
 ## How to read the evidence
 
 The contrast score summarizes the **simulated modulation transfer function (MTF)**, which describes how much contrast an optical system preserves for details of a given size. The score uses 20 and 45 cycles per degree and three discrete wavelengths. The model traces light through prescribed surfaces into an idealized receiver. It separates contrast, lateral color and aperture coverage. Optiland cross-checked selected ray paths under shared geometry and material assumptions. The code replay checked the numerical results separately. [Metric definition, audit and run logs](docs/AUDIT.md)
