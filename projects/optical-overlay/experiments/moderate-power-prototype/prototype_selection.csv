@@ -1,0 +1,2 @@
+sphere_d,design,diameter_mm,grid,shift_mm,scored,stress_views_covered,worst_paired_delta,median_paired_delta,candidate_median,reference_median,edge_mm,passes
+-2,silicone,38,129,-4.990778917684207,8,2,-0.07935816045195548,-0.026045951224158537,0.48156509803223224,0.5065466485542331,1.996698176510097,False

@@ -1,0 +1,3 @@
+file,paired_views,scored_pairs,max_score_difference
+evaluation.csv,140,134,0.0008295365166960944
+spacer_evaluation.csv,120,102,0.0003271710188818

@@ -92,7 +92,7 @@ def score(lines, tilts):
     return abs(WEIGHTS @ (lines * np.exp(2j*np.pi*(tilts @ PICTURE.T)))).reshape(2, 4).min(axis=1).mean()
 
 
-def aimed_paths(surfaces, case, xy, check_both):
+def aimed_paths(surfaces, case, xy, check_both, diameter=DIAMETER, aperture_center=(0., 0.)):
     """Extend the original fixed-point aim and check the actual traced pupil residual."""
     gaze, _, _, target, source = eye(case, 1, xy)
     start_z = -8.
@@ -111,16 +111,17 @@ def aimed_paths(surfaces, case, xy, check_both):
             _, _, path = trace(surfaces, starts, directions, optical_path=True)
             before = starts @ gaze if source is None else np.linalg.norm(starts-source, axis=1)
             entrance, _ = trace(surfaces[:-1], starts, directions)
-            inside = np.linalg.norm(entrance[:, :2], axis=1) <= DIAMETER/2
+            inside = np.linalg.norm(entrance[:, :2]-aperture_center, axis=1) <= diameter/2
             if check_both:
-                inside &= np.linalg.norm(final[:, :2], axis=1) <= DIAMETER/2
+                inside &= np.linalg.norm(final[:, :2]-aperture_center, axis=1) <= diameter/2
             return before + path + after, inside, step+1
         position -= residual[:, :2] - residual[:, 2, None]*gaze[:2]/gaze[2]
     raise ValueError("Ray aiming did not converge within 64 iterations.")
 
 
 
-def evaluate(stacks, targets, condition, n, check_both=True):
+def evaluate(stacks, targets, condition, n, check_both=True, diameter=DIAMETER,
+             aperture_center=(0., 0.)):
     distance = condition[0]
     source = 0 if np.isinf(distance) else 1000/(distance-PIVOT_Z+REAR_Z)
     behind = source - np.array(targets)
@@ -135,7 +136,7 @@ def evaluate(stacks, targets, condition, n, check_both=True):
         xy, metric, shifts, affine, inverse = grid(n, case.pupil, wl)
         with np.errstate(invalid="ignore", divide="ignore"):
             try:
-                path, inside, steps = aimed_paths(surfaces, case, xy, check_both)
+                path, inside, steps = aimed_paths(surfaces, case, xy, check_both, diameter, aperture_center)
             except ValueError as error:
                 return dict(status="trace_failure", diagnostic=str(error))
         iterations.append(steps)

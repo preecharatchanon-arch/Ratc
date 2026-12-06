@@ -40,6 +40,10 @@ The [reusable interface figure](../experiments/reusable-interface/comparison.svg
 
 The [method comparison](../experiments/design-recovery/method-comparison.svg) shows the change in fixed-receiver contrast after moving the stack and recalibrating its distance power at the pupil. It also compares the worst loss from two prescribed deformation modes. [Study and source data](../experiments/design-recovery/README.md)
 
+## Moderate-power prototype
+
+The [bench cross-section](../experiments/moderate-power-prototype/bench-section.svg) shows the selected −2 D assembly in the local carrier coordinates. [Blueprint](../experiments/moderate-power-prototype/Bench-Blueprint.md) · [Surface prescription](../experiments/moderate-power-prototype/surface-prescription.csv)
+
 ## Earlier studies
 
 | Study | Figure | Evidence |
