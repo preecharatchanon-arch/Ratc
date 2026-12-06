@@ -14,6 +14,8 @@ To rotate the two stacks side by side, open the [3D lens explorer](visual/lens-e
 
 The [moderate-power blueprint](experiments/moderate-power-prototype/Bench-Blueprint.md) specifies a spherical −2 D bench specimen with a 38 mm removable patch and matched plano carrier. It includes the optical surface tables, lens-to-pupil spacing and a comparison plan for a rigid optical witness and flexible sample. The simulation recovered centered near contrast, with off-axis performance and physical reusability remaining open. [Prototype selection and checks](experiments/moderate-power-prototype/README.md)
 
+The [optimized exit profile](experiments/contrast-optimization/Engineering-Note.md) is the next bench surface to test on that carrier. In simulation it reduced the worst gap to the refitted spectacle reference to 0.013 across 12 views excluded from this round's fit. [Off-axis comparison and stress results](experiments/contrast-optimization/README.md)
+
 ## What changed the design
 
 The first surface optimization raised the minimum contrast score from **0.108 to 0.207** on its 12-case evaluation set, but one direction lost **0.046**. That exceeded the limit of 0.020 set for the study. The next design included a score floor for each direction during optimization. On **16 viewing conditions excluded from that fit**, the constrained design raised the minimum from **0.108 to 0.230** and the median from **0.362 to 0.396**. It improved 13 of the 16 cases, and the largest decrease was 0.012. [Initial design](experiments/surface-and-material-screen/README.md) · [Constrained design and held-out results](experiments/constrained-surface-design/README.md)

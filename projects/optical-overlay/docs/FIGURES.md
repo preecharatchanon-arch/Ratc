@@ -44,6 +44,10 @@ The [method comparison](../experiments/design-recovery/method-comparison.svg) sh
 
 The [bench cross-section](../experiments/moderate-power-prototype/bench-section.svg) shows the selected −2 D assembly in the local carrier coordinates. [Blueprint](../experiments/moderate-power-prototype/Bench-Blueprint.md) · [Surface prescription](../experiments/moderate-power-prototype/surface-prescription.csv)
 
+## Off-axis contrast optimization
+
+The [paired contrast figure](../experiments/contrast-optimization/contrast-comparison.svg) compares the original and optimized −2 D patch with the refitted spectacle-lens model. Its right panel gives the change in axial sag over the clear aperture. [Source data](../experiments/contrast-optimization/evaluation.csv) · [Radial profiles](../experiments/contrast-optimization/radial-profile.csv)
+
 ## Earlier studies
 
 | Study | Figure | Evidence |
