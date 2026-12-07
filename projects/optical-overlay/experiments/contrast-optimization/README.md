@@ -27,6 +27,8 @@ All 16 tested signed corners stayed within a 0.030 loss from the optimized overl
 
 Material dispersion deserves a separate measurement. At index 1.417 instead of 1.414, with the same Abbe number, restoring the green-line vertex power brought the worst loss from 0.0396 down to 0.00064. At nominal index and Abbe 45.4 instead of 50.4, the score loss was 0.0364 even with green-line power matched. Moving the nominal design 0.75 mm toward the pupil also exceeded the loss screen in one tracked case. [Material and placement tests](material_summary.csv)
 
+A separate [local figure screen](local-figure.md) tested smooth exit-face bumps and dimples while preserving central power. The largest losses depended on whether the deformation intersected the oblique ray bundle. The bench follow-up measures off-axis performance on the seated sample.
+
 ## Reproduce
 
 Run from this experiment directory after installing the [project dependencies](../../requirements.txt).
