@@ -4,9 +4,9 @@ The −2 D moderate-power prototype recovered centered near contrast after a spa
 
 ![Paired numerical contrast and change to the patch exit surface](contrast-comparison.svg)
 
-## Two existing surface terms were sufficient
+## Selected exit surface
 
-The best development design retained the original 80 mm plano carrier. Changing only the fourth- and sixth-order exit terms beat the three-term exit design and the other three tested carrier curvatures. The new exit shape keeps the same central curvature, vertex power and pupil spacing. In the original 21° distance view, the fitted green-line mean focus error fell from −0.052 D to −0.006 D. [Development comparison](development.csv) · [Updated optical profile and bench handoff](Engineering-Note.md)
+The best development design retained the original 80 mm plano carrier. Changing only the fourth- and sixth-order exit terms gave the smallest worst-view deficit among the tested surface orders and carrier curves on the development set. The new exit shape keeps the same central curvature, vertex power and pupil spacing. In the original 21° distance view, the fitted green-line mean focus error fell from −0.052 D to −0.006 D. [Development comparison](development.csv) · [Updated optical profile and bench handoff](Engineering-Note.md)
 
 | Original test view, −2 D bench | Original blueprint | Optimized patch | Archived modeled spectacle lens |
 |---|---:|---:|---:|
@@ -15,11 +15,11 @@ The best development design retained the original 80 mm plano carrier. Changing 
 | Infinity, 21° gaze, 5 mm pupil | 0.341 | 0.405 | 0.420 |
 | Infinity, 25° gaze, 5 mm pupil | 0.280 | 0.341 | 0.348 |
 
-The 129-point comparisons also cover 12 tuples omitted from fitting, with 11 of them new relative to the moderate-power study. Against the archived fitted spectacle model, the worst gap fell from **0.097 to 0.012**. The candidate median was 0.452, close to the reference median of 0.452 at three decimals. The same optimized geometry passed the 0.030 paired-loss screen on both case sets. The scores describe fixed-receiver contrast in a three-line optical simulation. Physical parity is unverified. [Paired scores](evaluation.csv) · [Summary](comparison.csv) · [Finer-grid check](grid-check.csv) · [FFT calculation of the same OTF](fft-check.csv)
+The 129-point comparisons also cover 12 tuples omitted from fitting, with 11 of them new relative to the moderate-power study. Against the archived fitted spectacle model, the worst gap fell from **0.097 to 0.012**. Both median scores round to 0.452. The same optimized geometry passed the 0.030 paired-loss screen on both case sets. The scores describe fixed-receiver contrast in a three-line optical simulation. Physical parity is unverified. [Paired scores](evaluation.csv) · [Summary](comparison.csv) · [Finer-grid check](grid-check.csv) · [FFT calculation of the same OTF](fft-check.csv)
 
 ## The gain survives a refitted spectacle reference
 
-The comparison also gave the single-element spectacle model the new optimizer. It could change its base curve and use an eighth-order term. It selected the 85 mm base curve and the three-term surface on the development views. Against this refitted reference, the overlay's maximum deficits were **0.013** across the 12 comparison views and **0.017** across the ten original views, with full coverage. The two lenses were modeled with the same receiver and evaluation criteria. A measured freeform or conventional spectacle lens can yield different results. [Refitted reference coefficients](refined-reference.csv) · [Comparison against the refitted reference](refined-comparison.csv)
+The comparison also gave the single-element spectacle model the new optimizer. It could change its base curve and use an eighth-order term. It selected the 85 mm base curve and the three-term surface on the development views. Against this refitted reference, the overlay's maximum deficits were **0.00965** across the 12 comparison views and **0.01344** across the ten original views, with full coverage. The two lenses were modeled with the same receiver and evaluation criteria. A measured freeform or conventional spectacle lens can yield different results. [Refitted reference coefficients](refined-reference.csv) · [Comparison against the refitted reference](refined-comparison.csv)
 
 ## Manufacturing inputs that still matter
 
@@ -31,7 +31,7 @@ A separate [local figure screen](local-figure.md) tested smooth exit-face bumps 
 
 ## Reproduce
 
-Run from this experiment directory after installing the [project dependencies](../../requirements.txt).
+Run from this experiment directory after installing the [project dependencies](../../requirements.txt). Validation uses the saved selected surfaces. These scripts overwrite the corresponding outputs, so use a separate checkout to preserve the archived bytes.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python optimize.py

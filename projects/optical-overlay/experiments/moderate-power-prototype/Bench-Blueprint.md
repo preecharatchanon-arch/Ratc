@@ -1,5 +1,7 @@
 # Moderate-power bench prototype
 
+The [current lab handoff](../contrast-optimization/Engineering-Note.md) gives the optimized exit surface. Use this page for the carrier, datum and fixture geometry. Its exit coefficients and edge thickness describe the original specimen.
+
 **Specimen:** removable, rear-mounted, spherical corrective patch on a matched plano carrier. The target is a −2.00 D equivalent correction at the model's distance pupil plane. Use the assembly as an optical laboratory specimen. Fit and verification for a person would require separate professional assessment.
 
 ![Dimensioned cross-section of the carrier, modeled coupling layer and corrective patch](bench-section.svg)

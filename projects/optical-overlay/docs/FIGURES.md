@@ -2,7 +2,7 @@
 
 Each figure links to its source tables. Compare paired results within the same study, since earlier experiments used different optical references and contrast metrics.
 
-## Geometry and ray footprints
+## Earlier toric geometry and ray footprints
 
 The [geometry figure](../figures/lens-geometry.png) shows the nominal stack in cross-section and maps the axial sag difference of the two exit surfaces in micrometres. Positive values mean the constrained surface sits farther toward the modeled receiver. The change is largest near the edge. The first three interfaces share the baseline geometry.
 
@@ -46,7 +46,7 @@ The [bench cross-section](../experiments/moderate-power-prototype/bench-section.
 
 ## Off-axis contrast optimization
 
-The [paired contrast figure](../experiments/contrast-optimization/contrast-comparison.svg) compares the original and optimized −2 D patch with the refitted spectacle-lens model. Its right panel gives the change in axial sag over the clear aperture. [Source data](../experiments/contrast-optimization/evaluation.csv) · [Radial profiles](../experiments/contrast-optimization/radial-profile.csv)
+The [paired contrast figure](../experiments/contrast-optimization/contrast-comparison.svg) shows each −2 D patch’s score minus the refitted spectacle lens score for each of 12 views. The right panel gives the change in axial sag across the clear aperture. [Source data](../experiments/contrast-optimization/evaluation.csv) · [Radial profiles](../experiments/contrast-optimization/radial-profile.csv)
 
 ## Earlier studies
 

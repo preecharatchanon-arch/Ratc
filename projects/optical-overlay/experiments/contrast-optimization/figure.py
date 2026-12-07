@@ -25,32 +25,68 @@ def main():
                                      optimized_axial_thickness_mm=t)
                                for r,z,b,c,t in zip(radii,fixed[2].geometry(xy)[0]-shift,baseline,
                                                        corrected,final_thickness,strict=True)])
-    all_scores=read_local("evaluation.csv")
-    fig,ax=plt.subplots(1,2,figsize=(11.9,4.9),facecolor="#f7fafc",gridspec_kw={"width_ratios":[1.5,1]})
-    fig.subplots_adjust(left=.085,right=.945,top=.72,bottom=.26,wspace=.35)
-    fig.text(.085,.92,"Sharpening the moderate-power prototype",fontsize=21,color="#173448",weight="bold")
-    fig.text(.085,.845,"Modeled −2 D spherical overlay  ·  38 mm clear aperture  ·  paired 129-point ray traces",
-             fontsize=10.5,color="#506580")
-    colors={"reoptimized_reference":"#66778a","blueprint":"#ae6634","selected":"#087769"}
+    rows = [r for r in read_local("evaluation.csv") if r["grid"] == "129" and r["subset"] == "fresh"]
+    cases = {}
+    for row in rows:
+        cases.setdefault(int(row["view"]), {})[row["design"]] = row
+    assert sorted(cases) == list(range(12))
+
+    background, ink, muted = "#f7fafc", "#173448", "#445d76"
+    old_color, new_color = "#9d522a", "#087769"
+    fig, ax = plt.subplots(1, 2, figsize=(12.2, 5.8), facecolor=background,
+                          gridspec_kw={"width_ratios": [1.45, 1]})
+    fig.subplots_adjust(left=.15, right=.95, top=.75, bottom=.18, wspace=.36)
+    fig.text(.065, .92, "Off-axis contrast in the optimized −2 D patch", color=ink,
+             fontsize=20, weight="bold")
+    fig.text(.065, .855, "38 mm aperture  ·  12 views excluded from fitting  ·  three-wavelength simulation",
+             fontsize=10.5, color=muted)
+
     for a in ax:
-        a.set_facecolor("#f7fafc")
-        a.spines[["top","right"]].set_visible(False)
-        a.grid(axis="y",alpha=.24)
-        a.set_axisbelow(True)
-    for design,label in (("reoptimized_reference","Refitted spectacle lens"),("blueprint","Original blueprint"),("selected","Optimized patch")):
-        rows=[r for r in all_scores if r["design"]==design and r["grid"]=="129" and r["subset"]=="fresh"]
-        x=[int(r["view"])+1 for r in rows if r["status"]=="ok"]
-        y=[float(r["fixed"]) for r in rows if r["status"]=="ok"]
-        ax[0].plot(x,y,marker="o",ms=4.,color=colors[design],lw=1.8,label=label)
-    ax[0].set(title="Contrast in the 12 comparison views", xlabel="Viewing condition (details in protocol)",
-              ylabel="Fixed-receiver contrast score",xticks=list(range(1,13)),ylim=(0,.83))
-    ax[0].legend(ncol=3,fontsize=8,frameon=False,loc="upper center",bbox_to_anchor=(.50,-.24))
-    ax[1].plot(radii,1000*(corrected-baseline),color=colors["selected"],lw=2.)
-    ax[1].fill_between(radii,0,1000*(corrected-baseline),color="#c8e4dc")
-    ax[1].set(title="Change to the patch exit surface",xlabel="Radius from the optical axis (mm)",
-              ylabel="Axial sag change (µm)",xlim=(0,19))
-    ax[1].text(.96,.06,f"Edge thickness {control_thickness[-1]:.3f} → {final_thickness[-1]:.3f} mm",
-               ha="right",transform=ax[1].transAxes,fontsize=8,color="#35546d")
+        a.set_facecolor(background)
+        a.spines[["top", "right"]].set_visible(False)
+        a.tick_params(labelcolor=muted)
+
+    gaps_old, gaps_new, labels = [], [], []
+    for _, designs in sorted(cases.items()):
+        ref, before, after = (designs[k] for k in ("reoptimized_reference", "blueprint", "selected"))
+        assert ref["status"] == before["status"] == after["status"] == "ok"
+        score = float(ref["fixed"])
+        gaps_old.append(float(before["fixed"]) - score)
+        gaps_new.append(float(after["fixed"]) - score)
+        distance = "∞" if ref["distance_mm"] == "inf" else f'{float(ref["distance_mm"]):g} mm'
+        labels.append(f'{distance} · {float(ref["gaze_deg"]):g}° · {float(ref["pupil_mm"]):g} mm')
+
+    left = ax[0]
+    left.axvspan(-.030, max(.03, max(gaps_new) + .005), color="#e3f0eb")
+    left.axvline(-.030, color="#568172", linestyle=":", lw=1.3)
+    left.axvline(0., color="#425d73", lw=1.)
+    y = np.arange(len(labels))
+    left.hlines(y, np.minimum(gaps_old, gaps_new), np.maximum(gaps_old, gaps_new),
+                color="#a8b8c3", lw=1.)
+    left.scatter(gaps_old, y, color=old_color, s=24, label="Original blueprint", zorder=3)
+    left.scatter(gaps_new, y, color=new_color, s=30, marker="D", label="Optimized patch", zorder=4)
+    left.set(title="Paired difference from the refitted spectacle lens",
+             xlabel="Patch score minus reference score",
+             ylabel="Distance · gaze · pupil", yticks=y, yticklabels=labels)
+    left.set_xlim(min(gaps_old) - .013, max(.022, max(gaps_new) + .010))
+    left.invert_yaxis()
+    left.tick_params(axis="y", labelsize=8.5)
+    fig.legend(*left.get_legend_handles_labels(), loc="lower left", bbox_to_anchor=(.135,.024),
+               ncol=2, frameon=False, fontsize=9)
+
+    right = ax[1]
+    sag = 1000 * (corrected - baseline)
+    right.plot(radii, sag, color=new_color, lw=2.)
+    right.fill_between(radii, 0, sag, color="#c8e4dc")
+    right.grid(axis="y", alpha=.24)
+    right.set_axisbelow(True)
+    right.set(title="Change to the patch exit surface", xlabel="Radius from the optical axis (mm)",
+              ylabel="Axial sag change (µm)", xlim=(0,19))
+    right.text(.05, .88, f"Edge sag change  {sag[-1]:+.1f} µm\n"
+                        f"Edge thickness  {control_thickness[-1]:.3f} → {final_thickness[-1]:.3f} mm",
+               transform=right.transAxes, fontsize=9, color=muted)
+    fig.text(.60, .063, "Shading marks gaps of −0.030 or better. Scores are modeled.",
+             fontsize=8.5, color=muted)
     plt.rcParams["svg.hashsalt"]="lens-contrast-optimization"
     graphic=ROOT/"contrast-comparison.svg"
     fig.savefig(graphic,metadata={"Date":None})

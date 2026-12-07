@@ -1,6 +1,6 @@
 # Bench plan for reusable corrective overlays
 
-Start with the −5.00 D sphere / −1.00 D cylinder assembly and a same-prescription custom spectacle lens from an optical lab. The −9 D design is a separate scaling check. Use optical specimens on a bench. A stick-on magnifier can serve as a cleaning and handling comparison under its manufacturer instructions. Its different prescription means its optical scores are not a performance reference.
+The first physical build is the [matched −2 D spherical specimen](../contrast-optimization/Engineering-Note.md). This repeatability and wash protocol can also be used in later matched-prescription studies at −5 D and −9 D. Use optical specimens on a bench. A stick-on magnifier can serve as a cleaning and handling comparison under its manufacturer instructions. Its different prescription means its optical scores are not a performance reference.
 
 ## Establish the reference and measurement floor
 
