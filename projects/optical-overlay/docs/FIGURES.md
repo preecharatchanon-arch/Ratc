@@ -48,6 +48,8 @@ The [bench cross-section](../experiments/moderate-power-prototype/bench-section.
 
 The [paired contrast figure](../experiments/contrast-optimization/contrast-comparison.svg) shows each −2 D patch’s score minus the refitted spectacle lens score for each of 12 views. The right panel gives the change in axial sag across the clear aperture. [Source data](../experiments/contrast-optimization/evaluation.csv) · [Radial profiles](../experiments/contrast-optimization/radial-profile.csv)
 
+The [offline viewer for the current −2 D design](../visual/prototype-viewer.html) adds a cross-section and a selectable score comparison for all 12 views. Both figures use the saved evaluation and radial profiles. Run `python visual/build_prototype_viewer.py` from the project directory to regenerate the standalone HTML.
+
 ## Earlier studies
 
 | Study | Figure | Evidence |

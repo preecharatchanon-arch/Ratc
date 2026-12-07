@@ -46,6 +46,12 @@ OPENBLAS_NUM_THREADS=1 python tools/replay.py assembly
 
 See the [figure guide](FIGURES.md) for commands to regenerate the overview, geometry figure and explorer.
 
+## Scope of the public record
+
+The current −2 D bench candidate is documented with its nominal seated surface, code, viewing cases, unfavorable results, input assumptions and measurement plan. The comparison uses a separately optimized **numerical** spectacle lens. The quoted score is a fixed-receiver simulation metric. Physical sharpness, release from the carrier, biological comfort, long-term reusability and cleaning durability require separate measurements. The archive includes several prescriptions and optical references. Use each experiment’s own comparator and score definition.
+
+A future bench data release should use anonymous sample identifiers and include the measurement setup, calibration, uncertainty, raw traces and failed remounts. Keep personal contact details, participant information, private correspondence and proprietary fabrication files outside the public evidence record. Name a lab or collaborator in connection with the project only after their role and permission are confirmed.
+
 ## Optional Optiland cross-check
 
 Three studies include a separate ray cross-check. Install Optiland 0.6.3 into the same Python environment to rerun it. The scripts write a new cross-check CSV in their study directory. Use a disposable copy to preserve the archived checksums.

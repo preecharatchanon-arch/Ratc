@@ -4,6 +4,8 @@ The −2 D moderate-power prototype recovered centered near contrast after a spa
 
 ![Paired numerical contrast and change to the patch exit surface](contrast-comparison.svg)
 
+[Offline viewer for this design](../../visual/prototype-viewer.html) · [Current lab handoff](Engineering-Note.md)
+
 ## Selected exit surface
 
 The best development design retained the original 80 mm plano carrier. Changing only the fourth- and sixth-order exit terms gave the smallest worst-view deficit among the tested surface orders and carrier curves on the development set. The new exit shape keeps the same central curvature, vertex power and pupil spacing. In the original 21° distance view, the fitted green-line mean focus error fell from −0.052 D to −0.006 D. [Development comparison](development.csv) · [Updated optical profile and bench handoff](Engineering-Note.md)
