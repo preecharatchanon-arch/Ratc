@@ -95,12 +95,17 @@ def score(lines, tilts):
 def aimed_paths(surfaces, case, xy, check_both, diameter=DIAMETER, aperture_center=(0., 0.)):
     """Extend the original fixed-point aim and check the actual traced pupil residual."""
     gaze, _, _, target, source = eye(case, 1, xy)
+    return aim_to_plane(surfaces, gaze, target, source, check_both, diameter, aperture_center)
+
+
+def aim_to_plane(surfaces, gaze, target, source, check_both, diameter, aperture_center):
+    """Trace to an explicitly supplied pupil plane in the stack's coordinate frame."""
     start_z = -8.
     position = target[:, :2] - (target[:, 2]-start_z)[:, None]*gaze[:2]/gaze[2]
     for step in range(64):
-        starts = np.column_stack((position, np.full(len(xy), start_z)))
+        starts = np.column_stack((position, np.full(len(target), start_z)))
         if source is None:
-            directions = np.repeat(gaze[None], len(xy), axis=0)
+            directions = np.repeat(gaze[None], len(target), axis=0)
         else:
             directions = starts-source
             directions /= np.linalg.norm(directions, axis=1)[:, None]
@@ -121,7 +126,7 @@ def aimed_paths(surfaces, case, xy, check_both, diameter=DIAMETER, aperture_cent
 
 
 def evaluate(stacks, targets, condition, n, check_both=True, diameter=DIAMETER,
-             aperture_center=(0., 0.)):
+             aperture_center=(0., 0.), ray_aim=aimed_paths):
     distance = condition[0]
     source = 0 if np.isinf(distance) else 1000/(distance-PIVOT_Z+REAR_Z)
     behind = source - np.array(targets)
@@ -136,7 +141,7 @@ def evaluate(stacks, targets, condition, n, check_both=True, diameter=DIAMETER,
         xy, metric, shifts, affine, inverse = grid(n, case.pupil, wl)
         with np.errstate(invalid="ignore", divide="ignore"):
             try:
-                path, inside, steps = aimed_paths(surfaces, case, xy, check_both, diameter, aperture_center)
+                path, inside, steps = ray_aim(surfaces, case, xy, check_both, diameter, aperture_center)
             except ValueError as error:
                 return dict(status="trace_failure", diagnostic=str(error))
         iterations.append(steps)

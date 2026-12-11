@@ -9,6 +9,11 @@ Start with the current −2 D spherical specimen on its matched carrier. Compare
 
 If restoring the measured pose restores contrast, investigate registration. If the pose returns but power shifts, inspect the curvature and contact gap. If contrast drops with stable central power and pose, check local surface figure, residual aberration, scatter and ghosting. [Assembly data and model assumptions](../experiments/contact-and-assembly-tolerance/README.md) · [Original Thai measurement plan](../experiments/contact-and-assembly-tolerance/Measurement-Plan-TH.md)
 
+## Controls for the first bench run
+
+- **Pose and focus.** With a 5 mm stop at 350 mm, compare neutral, 6° and 9° fixture pitch, keeping the target and receiver fixed for the first comparison. Record absolute contrast and the paired difference. Then sweep focus for each case to measure how much contrast a change in focus recovers. Use a distant collimated target and mark opposing gaze directions around 25–33° for the aperture check. Record the illuminated pupil and the boundary of the corrected bundle. [Numerical pose results](../experiments/wearing-geometry/README.md)
+- **Contact inspection.** Start with a nominally contacted witness and a witness with an independent gap measurement. Record dark and reference frames at matched illumination and camera gain. Inspect both with two separated wavelengths and broad illumination. Repeat on the actual assembly before and after drying, and retain the images with the through-focus and scatter results. A single reflection channel can show the same intensity for an air gap and a contacted region. [Numerical interface results](../experiments/interface-reflectometry/README.md)
+
 ## Alignment tool
 
 Download the [offline alignment bench](../experiments/seating-tolerance/AlignmentBench.html) and open it in a browser. The Thai-language tool accepts camera images with planar fiducials, uses the first image as a reference and exports in-plane shift and rotation. Its synthetic-image check exercises the registration calculation. Real repeatability depends on camera stability, calibration and the fiducial measurements. Use a separate instrument for power and a calibrated method for curved-surface gap or sag.

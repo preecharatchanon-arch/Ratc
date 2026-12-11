@@ -50,6 +50,10 @@ The [paired contrast figure](../experiments/contrast-optimization/contrast-compa
 
 The [offline viewer for the current −2 D design](../visual/prototype-viewer.html) adds a cross-section and a selectable score comparison for all 12 views. Both figures use the saved evaluation and radial profiles. Run `python visual/build_prototype_viewer.py` from the project directory to regenerate the standalone HTML.
 
+## Mounting and inspection
+
+The [wearing geometry figure](../experiments/wearing-geometry/wearing-geometry.svg) shows near contrast as the whole optic tilts and the geometric coverage of the 38 mm patch at increasing distance gaze. The aperture comparison uses 38 and 50 mm numerical reference cuts. The [contact inspection figure](../experiments/interface-reflectometry/interface-reflectometry.svg) shows how phase changes reflected intensity at a local thin gap. [Pose and aperture data](../experiments/wearing-geometry/pose-results.csv) · [Reflectance data](../experiments/interface-reflectometry/gap-results.csv)
+
 ## Earlier studies
 
 | Study | Figure | Evidence |

@@ -15,11 +15,17 @@ This index records the supporting literature, prior art, tools, and limits that 
 ## Spectacle design and optical validation
 
 - [Atchison and Tame](https://pubmed.ncbi.nlm.nih.gov/8278198/) motivates measuring the power and image effects of tilt/decentration.
+- [Ohlendorf, Schaeffel and Wahl](https://doi.org/10.1111/opo.12940) measured meridian-dependent eye rotation centers. [Watson and Yellott](https://doi.org/10.1167/12.10.12) modeled pupil size under varying visual conditions. The [wearing geometry screen](../experiments/wearing-geometry/README.md) treats rotation lever and pupil diameter as separate sensitivities. [Progressive lens sensitivity to measuring errors](https://doi.org/10.1111/opo.13088) provides a related mounting-geometry study for a different lens type.
 - [Charman, Atchison and Jaskulski, point images](https://doi.org/10.1111/opo.13469) and [Atchison, Charman and Jaskulski, power corrections](https://doi.org/10.1111/opo.13477) illustrate gaze, refraction, near conditions and the optical reference plane. The common-receiver study uses a separate, simplified receiver.
 - [Qiu, Pan and Feng, freeform spectacle lens design](https://doi.org/10.1364/OL.583052) motivates multipoint evaluation through rotating pupils. The included design and constraints are this project's own.
 - [Hartmann wavefront approach for freeform lenses](https://opg.optica.org/ao/abstract.cfm?uri=ao-54-5-986) gives a route to checking wide-field wavefront or spatial power. [Burns, Slanted-Edge MTF](https://www.imaging.org/common/uploaded%20files/pdfs/Papers/2000/PICS-0-81/1621.pdf) informs a controlled camera contrast measurement.
 - [ISO 8980-1 scope](https://www.iso.org/standard/65163.html) and [ISO 21987 scope](https://www.iso.org/standard/65161.html) anchor terminology for uncut and mounted spectacle lenses. [ASTM D1003](https://store.astm.org/standards/d1003) addresses haze and luminous transmittance for planar transparent samples. No compliance is claimed. Check applicability to the specific assembly and method.
 - [Trivex ophthalmic lens technical sheet](https://togeurope.com/wp-content/uploads/1.53-TRIVEX-BLULOC-SEMI-FINISHED-SINGLE-VISION-SB0.pdf) motivated one initial surface design parameter set (n=1.53, Abbe 44). The dispersion fit and matched carrier geometry are computational assumptions.
+
+## Inspecting contact and trapped gaps
+
+- [Gully-Santiago, Jaffe and White](https://doi.org/10.1364/AO.54.010177) used spectral transmission and known-depth gaps in bonded silicon optics. It informs the calibration and spectral controls in this project's [reflectance screen](../experiments/interface-reflectometry/README.md). Silicon results use a different material and wavelength range.
+- [Molecular probing of microscopic contact pressure](https://doi.org/10.1021/jacs.4c01312) reports that reflection fringes complicate simple intensity thresholding in polymer–glass contact imaging. It supports a controlled comparison of multiple spectral channels and independently known gap depths.
 
 ## Metasurfaces and specialist tools
 

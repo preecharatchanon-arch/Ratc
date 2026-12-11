@@ -12,6 +12,11 @@ Refitting two shape coefficients on the patch’s exit surface improved its simu
 
 The [offline viewer](visual/prototype-viewer.html) shows the current patch section and all 12 paired scores. On GitHub, select **Download raw file** and open the saved HTML in a browser. The figure above works directly on GitHub.
 
+## Failure modes outside the nominal setup
+
+- **Mounting and gaze.** At a 350 mm viewing distance, 9° of model pitch reduced straight-ahead contrast from 0.678 to 0.395. The refitted lens also lost contrast. In a separate combined pose, only 39.5% of the sampled 5 mm pupil still passed through the patch at 33° horizontal distance gaze. [Pose sweep and figure](experiments/wearing-geometry/README.md)
+- **False clean contact.** A modeled 294 nm air gap reflects the same fraction as direct contact at 587.56 nm. At 486.13 nm the same gap reflects 6.19% instead of 0.329%. This makes a second inspection wavelength and a known-gap control important before interpreting wet and dry images. [Thin-gap calculations and figure](experiments/interface-reflectometry/README.md)
+
 ## First physical comparison
 
 Compare a material-specific rigid optical sample and the flexible patch with a measured spherical spectacle lens of the same nominal correction. Use the same receiver and pupil stop for each sample. Measure centered and off-axis contrast at reference focus and through focus. Repeat after dry reseating before adding wash cycles. [Bench measurement plan](docs/MEASUREMENT.md)
