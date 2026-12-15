@@ -2,6 +2,8 @@
 
 The project started by asking where a removable patch could sit on a curved spectacle carrier and still deliver the intended power. The simulations then exposed three failure modes. Oblique rays can miss the patch, contrast can fall in particular gaze directions, and a mismatch in carrier curvature can change optical power.
 
+For the current spherical design, model pipeline and bench plan, start with the [engineering report](ENGINEERING.md).
+
 ## Establish the optical geometry
 
 | Study | What changed | What it established and where it stops |

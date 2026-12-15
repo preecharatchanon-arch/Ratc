@@ -1,45 +1,38 @@
 # Removable Corrective Optical Overlay
 
-A computational optics study of a removable corrective patch that sits behind a curved spectacle carrier. The current bench candidate is a **−2.00 D spherical design** with a **38 mm clear aperture** on a matched **80 mm plano carrier**. The patch is **1.050 mm thick on axis** and **2.013 mm at the rim**. The project has a dimensioned optical design and simulated results. A physical prototype and wash testing are pending.
+Can a removable patch provide distance correction on a curved spectacle carrier and keep its optical performance after reseating? This project traces the light through both parts, compares the image with a same-prescription numerical lens, and shows which changes at the interface or in the mounted shape can defeat the correction.
 
-[Lab handoff](experiments/contrast-optimization/Engineering-Note.md) · [Surface coordinates](experiments/contrast-optimization/radial-profile.csv) · [Results and code](experiments/contrast-optimization/README.md) · [Offline viewer](visual/prototype-viewer.html) · [Study map](docs/STUDY-MAP.md)
+**Current result.** The selected **−2.00 D spherical** bench design has a **38 mm corrected aperture** on an **80 mm front-radius plano carrier**. At nominal alignment, the largest contrast shortfall against a separately refitted numerical spectacle lens was **0.00965** on a 0–1 score across **12 views excluded from the final fit**. Both optics had full modeled pupil coverage in those views. Fabrication and physical comparison remain pending. [Paired results](experiments/contrast-optimization/refined-comparison.csv)
 
-## Current optical design
+[Engineering report](docs/ENGINEERING.md) · [Lab handoff and optical prescription](experiments/contrast-optimization/Engineering-Note.md) · [Physical measurement plan](docs/MEASUREMENT.md) · [Study map](docs/STUDY-MAP.md)
 
-![Paired simulated contrast differences before and after optimization, alongside the exit surface sag change](experiments/contrast-optimization/contrast-comparison.svg)
+## The current optical stack
 
-Refitting two shape coefficients on the patch’s exit surface improved its simulated distance contrast at **21° gaze from 0.341 to 0.405**. The centered score at 330 mm held near 0.67. Across 12 views excluded from this round’s fit, the optimized patch’s largest contrast shortfall was **0.00965** against a numerical spectacle lens refitted with the same optimization method. All 12 views retained full aperture coverage. The score summarizes contrast at two spatial frequencies across three wavelengths. [Paired results](experiments/contrast-optimization/refined-comparison.csv) · [Score definition and limitations](docs/AUDIT.md#what-the-numbers-mean)
+![Nominal seated cross-section of the plano carrier and optimized patch, with a magnified inset for the 20 micrometre coupling layer](figures/nominal-section.svg)
 
-The [offline viewer](visual/prototype-viewer.html) shows the current patch section and all 12 paired scores. On GitHub, select **Download raw file** and open the saved HTML in a browser. The figure above works directly on GitHub.
+The corrective patch sits behind the carrier. The model uses a filled **20 µm axial coupling layer** and a seated patch **1.050 mm thick at the center** and **2.013 mm at the rim**. Two aspheric terms on the patch face toward the pupil improved 21° distance contrast from **0.341 to 0.405** while holding the 330 mm centered score near **0.67**. The cross-section uses separate axial and transverse scales. [Surface coordinates](experiments/contrast-optimization/radial-profile.csv) · [Optimization results](experiments/contrast-optimization/README.md)
 
-## Failure modes outside the nominal setup
+## Where the design loses performance
 
-- **Mounting and gaze.** At a 350 mm viewing distance, 9° of model pitch reduced straight-ahead contrast from 0.678 to 0.395. The refitted lens also lost contrast. In a separate combined pose, only 39.5% of the sampled 5 mm pupil still passed through the patch at 33° horizontal distance gaze. [Pose sweep and figure](experiments/wearing-geometry/README.md)
-- **False clean contact.** A modeled 294 nm air gap reflects the same fraction as direct contact at 587.56 nm. At 486.13 nm the same gap reflects 6.19% instead of 0.329%. This makes a second inspection wavelength and a known-gap control important before interpreting wet and dry images. [Thin-gap calculations and figure](experiments/interface-reflectometry/README.md)
+| Simulated stress | What happened | What the bench will measure |
+| --- | --- | --- |
+| 9° pitch at 350 mm | Overlay contrast fell from **0.678 to 0.395**. The modeled reference also fell from **0.681 to 0.425**. | Absolute contrast and the paired gap, at a common focus and through focus. [Pose sweep](experiments/wearing-geometry/README.md) |
+| Combined pose at 33° distance gaze | **39.5%** of the overlay's sampled 5 mm pupil stayed within the corrected zone, versus **98.1%** for the numerical reference with the same 38 mm aperture. | The corrected pupil footprint, separately from image contrast. [Aperture sweep](experiments/wearing-geometry/README.md) |
+| A local 0.5 µm bump on the exit face | At one 25° view the score fell from **0.341 to 0.271** while paraxial central power remained unchanged. | The mounted surface or transmitted wavefront and contrast in opposing gaze directions. [Local shape screen](experiments/contrast-optimization/local-figure.md) |
+| A modeled 294 nm air gap | Reflection matched direct contact at 587.56 nm. At 486.13 nm the same gap reflected **6.19%**, versus **0.329%** for direct contact. | Spectral inspection with a known-gap witness, before and after drying. [Interface calculation](experiments/interface-reflectometry/README.md) |
 
-## First physical comparison
+## Results, viewers and verification
 
-Compare a material-specific rigid optical sample and the flexible patch with a measured spherical spectacle lens of the same nominal correction. Use the same receiver and pupil stop for each sample. Measure centered and off-axis contrast at reference focus and through focus. Repeat after dry reseating before adding wash cycles. [Bench measurement plan](docs/MEASUREMENT.md)
+| Start here | What it contains |
+| --- | --- |
+| [Engineering report](docs/ENGINEERING.md) | The optical stack, forward model, design decisions, limits and first physical experiment. |
+| [Study map](docs/STUDY-MAP.md) · [Evidence ledger](docs/EVIDENCE.md) | The full experiment sequence from paraxial power through −5/−9 D feasibility, assembly stress tests and contact inspection. |
+| [Figure guide](docs/FIGURES.md) · [Current −2 D viewer](visual/prototype-viewer.html) | The current paired scores and patch section. The [separate 3D explorer](visual/lens-explorer.html) shows the earlier toric design. Download the HTML and open it locally. |
+| [Audit](docs/AUDIT.md) · [Original experiment packages](archives/) · [Research sources](docs/RESEARCH.md) | Numerical replays, provenance, score definitions and literature. |
 
-The model gives a reason to measure away from the center. A prescribed 0.5 µm exit-surface bump reduced the modeled 25° contrast score from 0.341 to 0.271 while leaving central power and straight-ahead contrast unchanged for that case. Its effect depends on the bump’s shape and location. Physical surface figure, scatter, seating repeatability and wash durability remain unmeasured. [Local deformation test](experiments/contrast-optimization/local-figure.md)
-
-## Research record
-
-| Study | What it adds |
-|---|---|
-| [Earlier toric design](experiments/constrained-surface-design/README.md) | A −2 D sphere / −1 D cylinder design with 16 held-out viewing conditions. The [offline 3D explorer](visual/lens-explorer.html) visualizes this earlier model and its ray footprints. Download the HTML from GitHub and open it locally. |
-| [Contact and assembly tolerance](experiments/contact-and-assembly-tolerance/README.md) | Filled-gap, conformal and carrier-specific correction scenarios. |
-| [Higher minus powers](experiments/high-minus-feasibility/README.md) | Separate −5 D and −9 D feasibility studies. |
-| [Reusable interface](experiments/reusable-interface/README.md) · [Design recovery](experiments/design-recovery/README.md) | Prescribed bending, contact sensitivity and near-focus experiments that informed the bench design. |
-| [Study map](docs/STUDY-MAP.md) · [Figure guide](docs/FIGURES.md) · [Evidence ledger](docs/EVIDENCE.md) | Full sequence, figures and underlying data. |
-
-## Reproduce
-
-From this project directory, use Python 3.12 and the pinned dependencies. The archive check verifies the file manifest, local links and original ZIP archives.
+From this directory use Python 3.12 with the pinned dependencies to verify file hashes, local links and archive correspondence. To replay numerical results, follow the commands in each study or the [audit](docs/AUDIT.md).
 
 ```sh
 python -m pip install -r requirements.txt
 python tools/verify_archive.py
 ```
-
-The [current experiment](experiments/contrast-optimization/README.md#reproduce) gives commands for validation, tolerance tests and figure generation. The [reproducibility audit](docs/AUDIT.md) covers the earlier read-only replays and selected Optiland checks. [Research sources](docs/RESEARCH.md) · [Original experiment packages](archives/)

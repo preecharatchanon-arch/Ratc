@@ -2,6 +2,12 @@
 
 Each figure links to its source tables. Compare paired results within the same study, since earlier experiments used different optical references and contrast metrics.
 
+## Current spherical assembly
+
+![Seated −2 D stack with a magnified detail of the modeled coupling layer](../figures/nominal-section.svg)
+
+The carrier faces use the released spherical radii. The contact and exit faces use the [optimized radial coordinates](../experiments/contrast-optimization/radial-profile.csv). The axes have different physical scales. The center inset magnifies the 20 µm nominal axial coupling layer, and the main section ends at the 19 mm clear radius. Run `python figures/draw_nominal_section.py` from the project directory to regenerate the figure. [Engineering report](ENGINEERING.md)
+
 ## Earlier toric geometry and ray footprints
 
 The [geometry figure](../figures/lens-geometry.png) shows the nominal stack in cross-section and maps the axial sag difference of the two exit surfaces in micrometres. Positive values mean the constrained surface sits farther toward the modeled receiver. The change is largest near the edge. The first three interfaces share the baseline geometry.
@@ -42,7 +48,7 @@ The [method comparison](../experiments/design-recovery/method-comparison.svg) sh
 
 ## Moderate-power prototype
 
-The [bench cross-section](../experiments/moderate-power-prototype/bench-section.svg) shows the selected −2 D assembly in the local carrier coordinates. [Blueprint](../experiments/moderate-power-prototype/Bench-Blueprint.md) · [Surface prescription](../experiments/moderate-power-prototype/surface-prescription.csv)
+The [original bench cross-section](../experiments/moderate-power-prototype/bench-section.svg) records the carrier and fixture geometry from the initial −2 D placement study. Its exit coefficients precede the contrast refit shown in the current assembly above. [Blueprint](../experiments/moderate-power-prototype/Bench-Blueprint.md) · [Original surface prescription](../experiments/moderate-power-prototype/surface-prescription.csv)
 
 ## Off-axis contrast optimization
 
