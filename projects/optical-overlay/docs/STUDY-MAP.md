@@ -2,7 +2,7 @@
 
 The project started by asking where a removable patch could sit on a curved spectacle carrier and still deliver the intended power. The simulations then exposed three failure modes. Oblique rays can miss the patch, contrast can fall in particular gaze directions, and a mismatch in carrier curvature can change optical power.
 
-For the current spherical design, model pipeline and bench plan, start with the [engineering report](ENGINEERING.md).
+The [18 December bench study](../experiments/dry-gap-bench/README.md) covers the 44.5 mm wet reference, the dry perimeter mount, the reflection budget and the shared-patch power study. The [engineering report](ENGINEERING.md) documents the earlier 38 mm spherical design and its model pipeline.
 
 ## Establish the optical geometry
 

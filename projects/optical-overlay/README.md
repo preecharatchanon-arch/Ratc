@@ -1,38 +1,36 @@
 # Removable Corrective Optical Overlay
 
-Can a removable patch provide distance correction on a curved spectacle carrier and keep its optical performance after reseating? This project traces the light through both parts, compares the image with a same-prescription numerical lens, and shows which changes at the interface or in the mounted shape can defeat the correction.
+Can a removable lens approach the image quality of a conventional spectacle lens while seating repeatably on a compatible carrier? This project models the optical stack and identifies what a physical comparison needs to establish.
 
-**Current result.** The selected **−2.00 D spherical** bench design has a **38 mm corrected aperture** on an **80 mm front-radius plano carrier**. At nominal alignment, the largest contrast shortfall against a separately refitted numerical spectacle lens was **0.00965** on a 0–1 score across **12 views excluded from the final fit**. Both optics had full modeled pupil coverage in those views. Fabrication and physical comparison remain pending. [Paired results](experiments/contrast-optimization/refined-comparison.csv)
+**Current milestone · −2 D bench design, computational evidence.** The reference uses a +0.85 D carrier and a 44.5 mm corrected zone. The latest study models a perimeter-mounted alternative that holds a 0.25 mm air gap across the optical opening. That geometry retained the wet reference’s modeled contrast in the three paired views tested. The gap introduced additional reflection and lowered calculated direct transmission. Retainer loading, reseating, cleaning and real image quality remain physical test requirements.
 
-[Engineering report](docs/ENGINEERING.md) · [Lab handoff and optical prescription](experiments/contrast-optimization/Engineering-Note.md) · [Physical measurement plan](docs/MEASUREMENT.md) · [Study map](docs/STUDY-MAP.md)
+[Latest study and data](experiments/dry-gap-bench/README.md) · [Physical measurement plan](docs/MEASUREMENT.md) · [Study map](docs/STUDY-MAP.md)
 
-## The current optical stack
+![Modeled axial near contrast through focus for the 44.5 mm assemblies and numerical spectacle lens, alongside two-bounce ghost energy ranges across three distance views.](figures/dry-gap-bench.svg)
 
-![Nominal seated cross-section of the plano carrier and optimized patch, with a magnified inset for the 20 micrometre coupling layer](figures/nominal-section.svg)
+## What the model establishes
 
-The corrective patch sits behind the carrier. The model uses a filled **20 µm axial coupling layer** and a seated patch **1.050 mm thick at the center** and **2.013 mm at the rim**. Two aspheric terms on the patch face toward the pupil improved 21° distance contrast from **0.341 to 0.405** while holding the 330 mm centered score near **0.67**. The cross-section uses separate axial and transverse scales. [Surface coordinates](experiments/contrast-optimization/radial-profile.csv) · [Optimization results](experiments/contrast-optimization/README.md)
-
-## Where the design loses performance
-
-| Simulated stress | What happened | What the bench will measure |
-| --- | --- | --- |
-| 9° pitch at 350 mm | Overlay contrast fell from **0.678 to 0.395**. The modeled reference also fell from **0.681 to 0.425**. | Absolute contrast and the paired gap, at a common focus and through focus. [Pose sweep](experiments/wearing-geometry/README.md) |
-| Combined pose at 33° distance gaze | **39.5%** of the overlay's sampled 5 mm pupil stayed within the corrected zone, versus **98.1%** for the numerical reference with the same 38 mm aperture. | The corrected pupil footprint, separately from image contrast. [Aperture sweep](experiments/wearing-geometry/README.md) |
-| A local 0.5 µm bump on the exit face | At one 25° view the score fell from **0.341 to 0.271** while paraxial central power remained unchanged. | The mounted surface or transmitted wavefront and contrast in opposing gaze directions. [Local shape screen](experiments/contrast-optimization/local-figure.md) |
-| A modeled 294 nm air gap | Reflection matched direct contact at 587.56 nm. At 486.13 nm the same gap reflected **6.19%**, versus **0.329%** for direct contact. | Spectral inspection with a known-gap witness, before and after drying. [Interface calculation](experiments/interface-reflectometry/README.md) |
-
-## Results, viewers and verification
-
-| Start here | What it contains |
+| Engineering question | Result |
 | --- | --- |
-| [Engineering report](docs/ENGINEERING.md) | The optical stack, forward model, design decisions, limits and first physical experiment. |
-| [Study map](docs/STUDY-MAP.md) · [Evidence ledger](docs/EVIDENCE.md) | The full experiment sequence from paraxial power through −5/−9 D feasibility, assembly stress tests and contact inspection. |
-| [Figure guide](docs/FIGURES.md) · [Current −2 D viewer](visual/prototype-viewer.html) | The current paired scores and patch section. The [separate 3D explorer](visual/lens-explorer.html) shows the earlier toric design. Download the HTML and open it locally. |
-| [Audit](docs/AUDIT.md) · [Original experiment packages](archives/) · [Research sources](docs/RESEARCH.md) | Numerical replays, provenance, score definitions and literature. |
+| Can the wet optic be reused with an air gap? | Moving the unchanged patch into the dry position changed green back-vertex power by about **−0.00031 D**. The power-matched comparison makes a small curvature adjustment. The simulated patch is about **1.05 mm** thick at the center and **2.96 mm** at the rim in both versions. |
+| What happens at fixed focus? | At the 350 mm axial near view the dry assembly scored **0.451**, the wet assembly **0.454**, and the numerical spectacle **0.680**. With a focus sweep their respective peaks reached **0.719**, **0.719** and **0.720**. [All three paired views](experiments/dry-gap-bench/data/registered-contrast.csv) |
+| What does the air gap cost? | Calculated direct green transmission fell from **91.9% to 84.8%** at normal incidence for uncoated surfaces. Modeled pupil-admitted two-bounce energy was **0.822–0.831%** of primary energy in the uncoated dry stack. Both facing surfaces would need reflection control to clear the tested exploratory screen. [Reflection assumptions and results](experiments/dry-gap-bench/README.md#reflection-cost) |
+| Does the concept transfer to stronger powers? | A separate wet model used one patch with two purpose-designed carriers and reached **−3.000 D** and **−5.008 D**. In a tilted −5 D view its peak contrast was **0.032** against **0.298** for the matched numerical spectacle, with full modeled pupil coverage. [Power split and limits](experiments/dry-gap-bench/README.md#transfer-to-stronger-prescriptions) |
 
-From this directory use Python 3.12 with the pinned dependencies to verify file hashes, local links and archive correspondence. To replay numerical results, follow the commands in each study or the [audit](docs/AUDIT.md).
+These simulations support an instrumented bench comparison. Optical performance after remounting and washing, adhesion, commercial comparisons and suitability for wear remain unverified.
+
+## Project guide
+
+| Resource | Contents |
+| --- | --- |
+| [Latest study](experiments/dry-gap-bench/README.md) | Matched controls, contrast and reflection data, power transfer, and the first dry-vs-wet bench comparison. |
+| [Study map](docs/STUDY-MAP.md) · [Evidence ledger](docs/EVIDENCE.md) | Development from ray tracing and pupil geometry through contact, mounting and higher-power design. |
+| [Earlier 38 mm study](experiments/contrast-optimization/README.md) · [Engineering report](docs/ENGINEERING.md) | Original −2 D spherical design on a plano carrier, with its own paired views and archived geometry. |
+| [38 mm viewer](visual/prototype-viewer.html) · [Toric 3D explorer](visual/lens-explorer.html) | Earlier designs shown in standalone HTML. Download the files and open them locally. |
+| [Audit](docs/AUDIT.md) · [Original experiment packages](archives/) · [Research sources](docs/RESEARCH.md) | Replay instructions for the earlier studies, provenance and literature. |
+
+Run the archive verifier from this directory to check file hashes, documentation links and archived evidence correspondence. The [latest study](experiments/dry-gap-bench/README.md#data-and-reproducibility) has separate instructions for rebuilding the summary figure from its CSVs.
 
 ```sh
-python -m pip install -r requirements.txt
 python tools/verify_archive.py
 ```
